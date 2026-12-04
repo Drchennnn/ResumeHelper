@@ -42,7 +42,8 @@ test('text control performs guarded trusted input, verifies and detaches', async
   assert.equal(mock.calls.attach, 1);
   assert.equal(mock.calls.detach, 1);
   assert.equal(messages[0].type, 'CONTROL_TARGET');
-  assert.equal(messages[1].type, 'CONTROL_GUARD');
+  assert.equal(messages[1].type, 'CONTROL_TARGET');
+  assert.equal(messages[2].type, 'CONTROL_GUARD');
   assert.ok(mock.commands.some(call => call.method === 'Input.insertText' && call.params.text === '林测试'));
   assert.ok(mock.commands.some(call => call.method === 'Input.dispatchKeyEvent' && call.params.commands?.includes('selectAll')));
   assert.deepEqual([...new Set(mock.commands.map(call => call.method))].sort(), ['Input.dispatchKeyEvent', 'Input.dispatchMouseEvent', 'Input.insertText']);
@@ -56,6 +57,95 @@ test('guard rejection prevents every input command and still detaches', async ()
   assert.equal(outcome.reason, 'unsafe_action');
   assert.equal(mock.commands.length, 0);
   assert.equal(mock.calls.detach, 1);
+});
+
+test('refreshes the field target after debugger attachment before clicking', async () => {
+  const messages = [], mock = mockChrome({messages});
+  let targetReads = 0;
+  mock.chrome.tabs.sendMessage = async (_tabId, message) => {
+    messages.push(message);
+    if (message.type === 'CONTROL_TARGET') {
+      targetReads++;
+      return {ok: true, target: {...target, rect: targetReads === 1
+        ? {x: 20, y: 30, width: 160, height: 32}
+        : {x: 220, y: 130, width: 160, height: 32}}};
+    }
+    if (message.type === 'CONTROL_GUARD') return {ok: true, allowed: true};
+    if (message.type === 'CONTROL_VERIFY') return {ok: true, verified: true, actual: message.value};
+    throw new Error(`unexpected ${message.type}`);
+  };
+  const outcome = await fillWithBrowserControl({tabId: 7, fieldId: 'field-1', value: '林测试'}, {chrome: mock.chrome});
+  assert.equal(outcome.status, 'applied');
+  assert.equal(targetReads, 2);
+  const guard = messages.find(message => message.type === 'CONTROL_GUARD');
+  assert.deepEqual({x: guard.x, y: guard.y}, {x: 300, y: 146});
+  const press = mock.commands.find(call => call.method === 'Input.dispatchMouseEvent' && call.params.type === 'mousePressed');
+  assert.deepEqual({x: press.params.x, y: press.params.y}, {x: 300, y: 146});
+});
+
+test('preserves whitelisted guard diagnostics and hides arbitrary page reasons', async () => {
+  const allowedReason = mockChrome();
+  allowedReason.chrome.tabs.sendMessage = async (_tabId, message) => {
+    if (message.type === 'CONTROL_TARGET') return {ok: true, target};
+    if (message.type === 'CONTROL_GUARD') return {ok: true, allowed: false, reason: 'outside_control_bounds'};
+    throw new Error(`unexpected ${message.type}`);
+  };
+  assert.equal((await fillWithBrowserControl({tabId: 7, fieldId: 'field-1', value: '林测试'}, {chrome: allowedReason.chrome})).reason, 'outside_control_bounds');
+
+  const arbitraryReason = mockChrome();
+  arbitraryReason.chrome.tabs.sendMessage = async (_tabId, message) => {
+    if (message.type === 'CONTROL_TARGET') return {ok: true, target};
+    if (message.type === 'CONTROL_GUARD') return {ok: true, allowed: false, reason: 'page supplied text'};
+    throw new Error(`unexpected ${message.type}`);
+  };
+  assert.equal((await fillWithBrowserControl({tabId: 7, fieldId: 'field-1', value: '林测试'}, {chrome: arbitraryReason.chrome})).reason, 'unsafe_action');
+});
+
+test('refreshes the same picker candidate before clicking and waits for asynchronous readback', async () => {
+  const pickerTarget = {...target, type: 'combobox', label: '专业成绩排名'};
+  const mock = mockChrome();
+  let optionReads = 0, verifies = 0;
+  mock.chrome.tabs.sendMessage = async (_tabId, message) => {
+    if (message.type === 'CONTROL_TARGET') return {ok: true, target: pickerTarget};
+    if (message.type === 'CONTROL_GUARD') return {ok: true, allowed: true};
+    if (message.type === 'CONTROL_OPTIONS') {
+      optionReads++;
+      return {ok: true, options: [{id: 'rank-10', label: '前10%', rect: optionReads === 1
+        ? {x: 30, y: 100, width: 100, height: 30}
+        : {x: 330, y: 200, width: 100, height: 30}}]};
+    }
+    if (message.type === 'CONTROL_VERIFY') {
+      verifies++;
+      return {ok: true, verified: verifies >= 2, actual: verifies >= 2 ? message.value : ''};
+    }
+    throw new Error(`unexpected ${message.type}`);
+  };
+  const outcome = await fillWithBrowserControl({tabId: 7, fieldId: 'field-1', value: '前10%'}, {chrome: mock.chrome, wait: async () => {}});
+  assert.equal(outcome.status, 'applied');
+  assert.equal(optionReads, 2);
+  assert.equal(verifies, 2);
+  const candidatePress = mock.commands.filter(call => call.method === 'Input.dispatchMouseEvent' && call.params.type === 'mousePressed').at(-1);
+  assert.deepEqual({x: candidatePress.params.x, y: candidatePress.params.y}, {x: 380, y: 215});
+});
+
+test('does not substitute another picker candidate when the selected candidate disappears', async () => {
+  const pickerTarget = {...target, type: 'combobox', label: '专业成绩排名'};
+  const mock = mockChrome();
+  let optionReads = 0;
+  mock.chrome.tabs.sendMessage = async (_tabId, message) => {
+    if (message.type === 'CONTROL_TARGET') return {ok: true, target: pickerTarget};
+    if (message.type === 'CONTROL_GUARD') return {ok: true, allowed: true};
+    if (message.type === 'CONTROL_OPTIONS') {
+      optionReads++;
+      return {ok: true, options: optionReads === 1
+        ? [{id: 'rank-10', label: '前10%', rect: {x: 30, y: 100, width: 100, height: 30}}]
+        : [{id: 'rank-20', label: '前20%', rect: {x: 330, y: 200, width: 100, height: 30}}]};
+    }
+    throw new Error(`unexpected ${message.type}`);
+  };
+  const outcome = await fillWithBrowserControl({tabId: 7, fieldId: 'field-1', value: '前10%'}, {chrome: mock.chrome, wait: async () => {}});
+  assert.equal(outcome.reason, 'option_not_found');
+  assert.equal(mock.commands.filter(call => call.method === 'Input.dispatchMouseEvent' && call.params.type === 'mousePressed').length, 1, 'only the picker itself is clicked');
 });
 
 test('existing debugger connection is reported without taking it over', async () => {

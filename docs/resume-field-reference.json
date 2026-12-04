@@ -1,0 +1,3898 @@
+{
+  "version": 1,
+  "purpose": "标准字段字典参考草案；供映射设计和测试使用，尚未接入生产匹配器",
+  "referenceUrl": "https://cv.playoffer.cn/resumes",
+  "observedDate": "2026-10-25",
+  "provenance": "251 项定义来自 ResumeHelper 当前 schema.js 和本地原创填写说明；本轮只核对官网当前空白简历呈现且具有稳定 ID 的 78 项。未将未展开的重复经历字段标记为本轮实测。",
+  "sectionCount": 16,
+  "fieldCount": 251,
+  "liveMetadataMatchedCount": 78,
+  "fields": [
+    {
+      "key": "personal.name",
+      "sourcePath": "personal.name",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "姓名",
+      "type": "text",
+      "help": "填写证件或招聘材料中使用的真实姓名。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-name",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.name_pinyin",
+      "sourcePath": "personal.name_pinyin",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "姓名拼音",
+      "type": "text",
+      "help": "填写姓名拼音，便于英文表单使用。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-name_pinyin",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.english_name",
+      "sourcePath": "personal.english_name",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "英文姓名",
+      "type": "text",
+      "help": "填写完整英文姓名；没有可留空。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-english_name",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.gender",
+      "sourcePath": "personal.gender",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "性别",
+      "type": "select",
+      "help": "按实际情况选择性别；无法判断时可留空。",
+      "options": [
+        {
+          "value": "男",
+          "label": "男"
+        },
+        {
+          "value": "女",
+          "label": "女"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-gender",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.phone",
+      "sourcePath": "personal.phone",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "电话",
+      "type": "tel",
+      "help": "填写常用手机号码。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-phone",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.email",
+      "sourcePath": "personal.email",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "邮箱",
+      "type": "email",
+      "help": "填写常用联系邮箱。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-email",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.birth_date",
+      "sourcePath": "personal.birth_date",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "出生日期",
+      "type": "date",
+      "help": "选择出生的具体日期。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-birth_date",
+        "readOnly": true
+      }
+    },
+    {
+      "key": "personal.age",
+      "sourcePath": "personal.age",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "年龄",
+      "type": "number",
+      "help": "填写周岁，只填数字。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-age",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.nationality",
+      "sourcePath": "personal.nationality",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "国籍",
+      "type": "text",
+      "help": "填写国籍；没有或不适用时可留空。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-nationality",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.ethnicity",
+      "sourcePath": "personal.ethnicity",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "民族",
+      "type": "text",
+      "help": "填写民族；没有或不适用时可留空。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-ethnicity",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.political_status",
+      "sourcePath": "personal.political_status",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "政治面貌",
+      "type": "select",
+      "help": "按本人实际情况选择政治面貌。",
+      "options": [
+        {
+          "value": "中共党员",
+          "label": "中共党员"
+        },
+        {
+          "value": "中共预备党员",
+          "label": "中共预备党员"
+        },
+        {
+          "value": "共青团员",
+          "label": "共青团员"
+        },
+        {
+          "value": "群众",
+          "label": "群众"
+        },
+        {
+          "value": "民主党派",
+          "label": "民主党派"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-political_status",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.marital_status",
+      "sourcePath": "personal.marital_status",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "婚姻状况",
+      "type": "select",
+      "help": "按实际情况选择婚姻状况；无法判断时可留空。",
+      "options": [
+        {
+          "value": "未婚",
+          "label": "未婚"
+        },
+        {
+          "value": "已婚",
+          "label": "已婚"
+        },
+        {
+          "value": "离异",
+          "label": "离异"
+        },
+        {
+          "value": "丧偶",
+          "label": "丧偶"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-marital_status",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.id_type",
+      "sourcePath": "personal.id_type",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "证件类型",
+      "type": "select",
+      "help": "按实际情况选择证件类型；无法判断时可留空。",
+      "options": [
+        {
+          "value": "身份证",
+          "label": "身份证"
+        },
+        {
+          "value": "护照",
+          "label": "护照"
+        },
+        {
+          "value": "港澳居民来往内地通行证",
+          "label": "港澳居民来往内地通行证"
+        },
+        {
+          "value": "台湾居民来往大陆通行证",
+          "label": "台湾居民来往大陆通行证"
+        },
+        {
+          "value": "军官证",
+          "label": "军官证"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-id_type",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.id_card",
+      "sourcePath": "personal.id_card",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "身份证号",
+      "type": "text",
+      "help": "按所选证件类型填写证件号码；仅在招聘方确有需要时提供。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-id_card",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.address",
+      "sourcePath": "personal.address",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "现居住地址",
+      "type": "text",
+      "help": "选择或填写当前居住地区。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-address",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.native_place",
+      "sourcePath": "personal.native_place",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "籍贯",
+      "type": "text",
+      "help": "填写籍贯所在省市。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-native_place",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.origin_place",
+      "sourcePath": "personal.origin_place",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "生源地",
+      "type": "text",
+      "help": "应届生按学校或招聘方口径填写生源地。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-origin_place",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.household_type",
+      "sourcePath": "personal.household_type",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "户口性质",
+      "type": "select",
+      "help": "选择户口性质，例如城镇或农村。",
+      "options": [
+        {
+          "value": "城镇",
+          "label": "城镇"
+        },
+        {
+          "value": "农村",
+          "label": "农村"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-household_type",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.household_address",
+      "sourcePath": "personal.household_address",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "户口所在地",
+      "type": "text",
+      "help": "选择或填写户口所在地区。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-household_address",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.highest_degree",
+      "sourcePath": "personal.highest_degree",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "最高学历",
+      "type": "select",
+      "help": "填写已取得或当前最高学历层次。",
+      "options": [
+        {
+          "value": "博士研究生",
+          "label": "博士研究生"
+        },
+        {
+          "value": "硕士研究生",
+          "label": "硕士研究生"
+        },
+        {
+          "value": "本科",
+          "label": "本科"
+        },
+        {
+          "value": "专科",
+          "label": "专科"
+        },
+        {
+          "value": "高中",
+          "label": "高中"
+        },
+        {
+          "value": "中专",
+          "label": "中专"
+        },
+        {
+          "value": "初中",
+          "label": "初中"
+        },
+        {
+          "value": "小学",
+          "label": "小学"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-highest_degree",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.academic_degree",
+      "sourcePath": "personal.academic_degree",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "学位",
+      "type": "select",
+      "help": "填写最高学历对应的学位，例如学士、硕士或博士。",
+      "options": [
+        {
+          "value": "学士",
+          "label": "学士"
+        },
+        {
+          "value": "硕士",
+          "label": "硕士"
+        },
+        {
+          "value": "博士",
+          "label": "博士"
+        },
+        {
+          "value": "无学位",
+          "label": "无学位"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-academic_degree",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.graduate_school",
+      "sourcePath": "personal.graduate_school",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "毕业院校",
+      "type": "text",
+      "help": "填写最高学历对应的毕业院校。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-graduate_school",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.graduation_major",
+      "sourcePath": "personal.graduation_major",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "毕业专业",
+      "type": "text",
+      "help": "填写最高学历对应的专业名称。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-graduation_major",
+        "readOnly": true
+      }
+    },
+    {
+      "key": "personal.learning_mode",
+      "sourcePath": "personal.learning_mode",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "学习形式",
+      "type": "select",
+      "help": "填写最高学历的学习形式，例如全日制或非全日制。",
+      "options": [
+        {
+          "value": "全日制",
+          "label": "全日制"
+        },
+        {
+          "value": "非全日制",
+          "label": "非全日制"
+        },
+        {
+          "value": "业余",
+          "label": "业余"
+        },
+        {
+          "value": "函授",
+          "label": "函授"
+        },
+        {
+          "value": "成人教育",
+          "label": "成人教育"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-learning_mode",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.graduation_time",
+      "sourcePath": "personal.graduation_time",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "毕业时间",
+      "type": "date",
+      "help": "选择最高学历的毕业日期；尚未毕业时填预计日期。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-graduation_time",
+        "readOnly": true
+      }
+    },
+    {
+      "key": "personal.graduate_status",
+      "sourcePath": "personal.graduate_status",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "是否应届生",
+      "type": "select",
+      "help": "按招聘方对应届生的定义选择。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-graduate_status",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.work_status",
+      "sourcePath": "personal.work_status",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "工作状态",
+      "type": "select",
+      "help": "选择当前在职、离职或在校等求职状态。",
+      "options": [
+        {
+          "value": "在校",
+          "label": "在校"
+        },
+        {
+          "value": "应届毕业生",
+          "label": "应届毕业生"
+        },
+        {
+          "value": "待业",
+          "label": "待业"
+        },
+        {
+          "value": "在职，考虑机会",
+          "label": "在职，考虑机会"
+        },
+        {
+          "value": "在职，暂不考虑",
+          "label": "在职，暂不考虑"
+        },
+        {
+          "value": "离职",
+          "label": "离职"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-work_status",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.career_years",
+      "sourcePath": "personal.career_years",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "工作年限",
+      "type": "number",
+      "help": "填写累计全职工作年限；在读或应届生通常填 0。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-career_years",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.last_company",
+      "sourcePath": "personal.last_company",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "上一家公司",
+      "type": "text",
+      "help": "填写最近一段正式工作所在单位。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-last_company",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.wechat_id",
+      "sourcePath": "personal.wechat_id",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "微信号",
+      "type": "text",
+      "help": "填写微信号；没有或不适用时可留空。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-wechat_id",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.qq_id",
+      "sourcePath": "personal.qq_id",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "QQ号",
+      "type": "text",
+      "help": "填写QQ号；没有或不适用时可留空。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-qq_id",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.personal_workspace_url",
+      "sourcePath": "personal.personal_workspace_url",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "个人主页/作品链接",
+      "type": "url",
+      "help": "填写个人主页、作品集或代码仓库的完整链接。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-personal_workspace_url",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.english_level",
+      "sourcePath": "personal.english_level",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "英语等级",
+      "type": "select",
+      "help": "选择已取得的最高英语等级。",
+      "options": [
+        {
+          "value": "CET-4",
+          "label": "CET-4"
+        },
+        {
+          "value": "CET-6",
+          "label": "CET-6"
+        },
+        {
+          "value": "TEM-4",
+          "label": "TEM-4"
+        },
+        {
+          "value": "TEM-8",
+          "label": "TEM-8"
+        },
+        {
+          "value": "雅思",
+          "label": "雅思"
+        },
+        {
+          "value": "托福",
+          "label": "托福"
+        },
+        {
+          "value": "托业",
+          "label": "托业"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-english_level",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.gaokao_exam_date",
+      "sourcePath": "personal.gaokao_exam_date",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "高考时间",
+      "type": "date",
+      "help": "选择参加高考的具体日期。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-gaokao_exam_date",
+        "readOnly": true
+      }
+    },
+    {
+      "key": "personal.gaokao_score",
+      "sourcePath": "personal.gaokao_score",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "高考分数",
+      "type": "number",
+      "help": "填写高考总分，只填数字。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-gaokao_score",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.gaokao_subject",
+      "sourcePath": "personal.gaokao_subject",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "高考科目",
+      "type": "text",
+      "help": "填写参加高考时的科目或选科组合。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-gaokao_subject",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.professional_rank",
+      "sourcePath": "personal.professional_rank",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "专业技术职级",
+      "type": "select",
+      "help": "填写已取得的专业技术资格或职级。",
+      "options": [
+        {
+          "value": "初级",
+          "label": "初级"
+        },
+        {
+          "value": "中级",
+          "label": "中级"
+        },
+        {
+          "value": "高级",
+          "label": "高级"
+        },
+        {
+          "value": "正高级",
+          "label": "正高级"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-professional_rank",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.emergency_contact_name",
+      "sourcePath": "personal.emergency_contact_name",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "紧急联系人姓名",
+      "type": "text",
+      "help": "仅在招聘方确有需要时填写紧急联系人姓名。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-emergency_contact_name",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.emergency_contact_relation",
+      "sourcePath": "personal.emergency_contact_relation",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "紧急联系人关系",
+      "type": "select",
+      "help": "填写紧急联系人与你的关系。",
+      "options": [
+        {
+          "value": "父亲",
+          "label": "父亲"
+        },
+        {
+          "value": "母亲",
+          "label": "母亲"
+        },
+        {
+          "value": "配偶",
+          "label": "配偶"
+        },
+        {
+          "value": "兄弟",
+          "label": "兄弟"
+        },
+        {
+          "value": "姐妹",
+          "label": "姐妹"
+        },
+        {
+          "value": "子女",
+          "label": "子女"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-emergency_contact_relation",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.emergency_phone",
+      "sourcePath": "personal.emergency_phone",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "紧急联系电话",
+      "type": "tel",
+      "help": "填写紧急联系人的常用电话号码。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-emergency_phone",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.postal_code",
+      "sourcePath": "personal.postal_code",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "邮政编码",
+      "type": "text",
+      "help": "填写当前居住地邮政编码。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-postal_code",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.health_status",
+      "sourcePath": "personal.health_status",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "健康状况",
+      "type": "select",
+      "help": "按本人实际情况填写；招聘方未要求时可留空。",
+      "options": [
+        {
+          "value": "健康",
+          "label": "健康"
+        },
+        {
+          "value": "良好",
+          "label": "良好"
+        },
+        {
+          "value": "一般",
+          "label": "一般"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-health_status",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.has_long_term_disease",
+      "sourcePath": "personal.has_long_term_disease",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "是否有长期病史",
+      "type": "select",
+      "help": "仅按实际情况选择；无法确认招聘口径时可留空。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-has_long_term_disease",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.has_criminal_record",
+      "sourcePath": "personal.has_criminal_record",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "是否有犯罪记录",
+      "type": "select",
+      "help": "仅按实际情况选择；无法确认招聘口径时可留空。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-has_criminal_record",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.has_military_service",
+      "sourcePath": "personal.has_military_service",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "是否服兵役",
+      "type": "select",
+      "help": "选择是否曾服兵役。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-has_military_service",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.is_veteran",
+      "sourcePath": "personal.is_veteran",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "是否退伍军人",
+      "type": "select",
+      "help": "选择是否属于退伍军人。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-is_veteran",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.blood_type",
+      "sourcePath": "personal.blood_type",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "血型",
+      "type": "select",
+      "help": "按本人已确认的信息填写；不知道可留空。",
+      "options": [
+        {
+          "value": "A型",
+          "label": "A型"
+        },
+        {
+          "value": "B型",
+          "label": "B型"
+        },
+        {
+          "value": "AB型",
+          "label": "AB型"
+        },
+        {
+          "value": "O型",
+          "label": "O型"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-blood_type",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.party_join_date",
+      "sourcePath": "personal.party_join_date",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "入党时间",
+      "type": "date",
+      "help": "选择正式加入党组织的具体日期。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-party_join_date",
+        "readOnly": true
+      }
+    },
+    {
+      "key": "personal.is_recommended_for_graduate_study",
+      "sourcePath": "personal.is_recommended_for_graduate_study",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "是否保研",
+      "type": "select",
+      "help": "选择是否通过推荐免试攻读研究生。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-is_recommended_for_graduate_study",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.has_overseas_study_experience",
+      "sourcePath": "personal.has_overseas_study_experience",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "是否有留学经历",
+      "type": "select",
+      "help": "选择是否有境外留学经历。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-has_overseas_study_experience",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.is_poor_student",
+      "sourcePath": "personal.is_poor_student",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "是否贫困生",
+      "type": "select",
+      "help": "按学校认定结果填写；招聘方未要求时可留空。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-is_poor_student",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.is_color_weakness",
+      "sourcePath": "personal.is_color_weakness",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "是否色弱",
+      "type": "select",
+      "help": "按本人已确认的情况填写；招聘方未要求时可留空。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-is_color_weakness",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.political_membership_date",
+      "sourcePath": "personal.political_membership_date",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "入团/入党时间",
+      "type": "date",
+      "help": "选择加入共青团或党组织的具体日期。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-political_membership_date",
+        "readOnly": true
+      }
+    },
+    {
+      "key": "personal.archive_location",
+      "sourcePath": "personal.archive_location",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "档案所在地",
+      "type": "text",
+      "help": "选择或填写人事档案当前所在地区。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-archive_location",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.height",
+      "sourcePath": "personal.height",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "身高",
+      "type": "number",
+      "help": "填写身高，单位为厘米（cm），只填数字。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-height",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.weight",
+      "sourcePath": "personal.weight",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "体重",
+      "type": "number",
+      "help": "填写体重，单位为千克（kg），只填数字。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-weight",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.self_introduction",
+      "sourcePath": "personal.self_introduction",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "自我介绍（自我评价）",
+      "type": "textarea",
+      "help": "填写自我介绍（自我评价），只写可核实的事实；没有可留空。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-self_introduction",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.personal_advantages",
+      "sourcePath": "personal.personal_advantages",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "个人优势",
+      "type": "textarea",
+      "help": "填写个人优势，只写可核实的事实；没有可留空。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-personal_advantages",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.hobbies",
+      "sourcePath": "personal.hobbies",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "兴趣爱好",
+      "type": "textarea",
+      "help": "填写兴趣爱好，只写可核实的事实；没有可留空。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-hobbies",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.career_plan",
+      "sourcePath": "personal.career_plan",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "职业规划",
+      "type": "textarea",
+      "help": "简要说明应聘成功后的职业发展目标。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-career_plan",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "personal.has_overseas_identity",
+      "sourcePath": "personal.has_overseas_identity",
+      "section": "personal",
+      "sectionLabel": "个人信息",
+      "repeatable": false,
+      "label": "是否具有境外身份",
+      "type": "select",
+      "help": "指外国国籍或境外永久居留权等身份；与留学、海外经历分别填写，无法确认时可留空。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-personal-single-has_overseas_identity",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "job_intention.target_position",
+      "sourcePath": "job_intention.target_position",
+      "section": "job_intention",
+      "sectionLabel": "求职意向",
+      "repeatable": false,
+      "label": "目标岗位",
+      "type": "text",
+      "help": "填写正在申请或期望从事的岗位名称。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-job_intention-single-target_position",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "job_intention.target_industry",
+      "sourcePath": "job_intention.target_industry",
+      "section": "job_intention",
+      "sectionLabel": "求职意向",
+      "repeatable": false,
+      "label": "期望行业",
+      "type": "text",
+      "help": "选择期望从事的行业。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-job_intention-single-target_industry",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "job_intention.current_industry",
+      "sourcePath": "job_intention.current_industry",
+      "section": "job_intention",
+      "sectionLabel": "求职意向",
+      "repeatable": false,
+      "label": "当前行业",
+      "type": "text",
+      "help": "选择当前或最近从事的行业。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-job_intention-single-current_industry",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "job_intention.availability_date",
+      "sourcePath": "job_intention.availability_date",
+      "section": "job_intention",
+      "sectionLabel": "求职意向",
+      "repeatable": false,
+      "label": "预计入职时间",
+      "type": "date",
+      "help": "选择预计可以到岗的具体日期。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-job_intention-single-availability_date",
+        "readOnly": true
+      }
+    },
+    {
+      "key": "job_intention.preferred_city",
+      "sourcePath": "job_intention.preferred_city",
+      "section": "job_intention",
+      "sectionLabel": "求职意向",
+      "repeatable": false,
+      "label": "期望城市",
+      "type": "text",
+      "help": "最多选择 5 个期望工作城市；不限制地点时可选择“任意城市”。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-job_intention-single-preferred_city",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "job_intention.interview_city",
+      "sourcePath": "job_intention.interview_city",
+      "section": "job_intention",
+      "sectionLabel": "求职意向",
+      "repeatable": false,
+      "label": "面试城市",
+      "type": "text",
+      "help": "选择可以参加线下面试的城市。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-job_intention-single-interview_city",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "job_intention.expected_salary",
+      "sourcePath": "job_intention.expected_salary",
+      "section": "job_intention",
+      "sectionLabel": "求职意向",
+      "repeatable": false,
+      "label": "期望薪资",
+      "type": "number",
+      "help": "填写期望税前月薪，单位为元，只填数字。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-job_intention-single-expected_salary",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "job_intention.expected_salary_year",
+      "sourcePath": "job_intention.expected_salary_year",
+      "section": "job_intention",
+      "sectionLabel": "求职意向",
+      "repeatable": false,
+      "label": "期望年薪",
+      "type": "number",
+      "help": "填写期望税前年薪，单位为元，只填数字。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-job_intention-single-expected_salary_year",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "job_intention.current_salary",
+      "sourcePath": "job_intention.current_salary",
+      "section": "job_intention",
+      "sectionLabel": "求职意向",
+      "repeatable": false,
+      "label": "当前薪资",
+      "type": "number",
+      "help": "填写当前税前月薪，单位为元，只填数字。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-job_intention-single-current_salary",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "job_intention.has_relative_in_target_company",
+      "sourcePath": "job_intention.has_relative_in_target_company",
+      "section": "job_intention",
+      "sectionLabel": "求职意向",
+      "repeatable": false,
+      "label": "是否有亲人在当前求职公司",
+      "type": "select",
+      "help": "按当前应聘公司的实际情况选择。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-job_intention-single-has_relative_in_target_company",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "job_intention.recruitment_source",
+      "sourcePath": "job_intention.recruitment_source",
+      "section": "job_intention",
+      "sectionLabel": "求职意向",
+      "repeatable": false,
+      "label": "招聘信息来源",
+      "type": "select",
+      "help": "填写获知本次招聘信息的渠道。",
+      "options": [
+        {
+          "value": "内部推荐",
+          "label": "内部推荐"
+        },
+        {
+          "value": "公众号",
+          "label": "公众号"
+        },
+        {
+          "value": "官网",
+          "label": "官网"
+        },
+        {
+          "value": "同学推荐",
+          "label": "同学推荐"
+        },
+        {
+          "value": "招聘平台",
+          "label": "招聘平台"
+        },
+        {
+          "value": "校园宣讲会",
+          "label": "校园宣讲会"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-job_intention-single-recruitment_source",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "job_intention.accepts_adjustment",
+      "sourcePath": "job_intention.accepts_adjustment",
+      "section": "job_intention",
+      "sectionLabel": "求职意向",
+      "repeatable": false,
+      "label": "是否接受调剂",
+      "type": "select",
+      "help": "选择是否接受岗位或工作城市调剂。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ],
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-job_intention-single-accepts_adjustment",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "education.school",
+      "sourcePath": "education[*].school",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "学校",
+      "type": "text",
+      "help": "填写学校官方全称。"
+    },
+    {
+      "key": "education.degree",
+      "sourcePath": "education[*].degree",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "学历",
+      "type": "select",
+      "help": "选择学历层次；它决定可选的专业类别范围。",
+      "options": [
+        {
+          "value": "博士研究生",
+          "label": "博士研究生"
+        },
+        {
+          "value": "硕士研究生",
+          "label": "硕士研究生"
+        },
+        {
+          "value": "本科",
+          "label": "本科"
+        },
+        {
+          "value": "专科",
+          "label": "专科"
+        },
+        {
+          "value": "高中",
+          "label": "高中"
+        },
+        {
+          "value": "中专",
+          "label": "中专"
+        },
+        {
+          "value": "初中",
+          "label": "初中"
+        },
+        {
+          "value": "小学",
+          "label": "小学"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ]
+    },
+    {
+      "key": "education.department",
+      "sourcePath": "education[*].department",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "院系",
+      "type": "text",
+      "help": "填写就读院系的官方名称。"
+    },
+    {
+      "key": "education.major",
+      "sourcePath": "education[*].major",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "专业",
+      "type": "text",
+      "help": "填写成绩单或学历材料上的具体专业名称。"
+    },
+    {
+      "key": "education.major_category",
+      "sourcePath": "education[*].major_category",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "专业类别",
+      "type": "text",
+      "help": "选择当前学历对应的教育部专业目录类别；它不同于具体专业名称。"
+    },
+    {
+      "key": "education.school_city",
+      "sourcePath": "education[*].school_city",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "学校城市",
+      "type": "text",
+      "help": "选择学校所在地。"
+    },
+    {
+      "key": "education.school_type",
+      "sourcePath": "education[*].school_type",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "学校类型",
+      "type": "select",
+      "help": "按学校实际类型选择。",
+      "options": [
+        {
+          "value": "985",
+          "label": "985"
+        },
+        {
+          "value": "211",
+          "label": "211"
+        },
+        {
+          "value": "双一流",
+          "label": "双一流"
+        },
+        {
+          "value": "QS前100",
+          "label": "QS前100"
+        },
+        {
+          "value": "QS101-200",
+          "label": "QS101-200"
+        },
+        {
+          "value": "其他海外",
+          "label": "其他海外"
+        },
+        {
+          "value": "普通本科",
+          "label": "普通本科"
+        },
+        {
+          "value": "普通二本",
+          "label": "普通二本"
+        },
+        {
+          "value": "专科",
+          "label": "专科"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ]
+    },
+    {
+      "key": "education.education_status",
+      "sourcePath": "education[*].education_status",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "学历状态",
+      "type": "select",
+      "help": "选择该教育经历当前是已毕业、在读或其他状态。",
+      "options": [
+        {
+          "value": "在读",
+          "label": "在读"
+        },
+        {
+          "value": "毕业",
+          "label": "毕业"
+        },
+        {
+          "value": "结业",
+          "label": "结业"
+        },
+        {
+          "value": "肄业",
+          "label": "肄业"
+        }
+      ]
+    },
+    {
+      "key": "education.study_duration",
+      "sourcePath": "education[*].study_duration",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "学制（年）",
+      "type": "text",
+      "help": "填写学制年数，例如 2、2.5 或 4。"
+    },
+    {
+      "key": "education.start_date",
+      "sourcePath": "education[*].start_date",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "入学时间",
+      "type": "month",
+      "help": "选择入学年月。"
+    },
+    {
+      "key": "education.end_date",
+      "sourcePath": "education[*].end_date",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "毕业时间",
+      "type": "month",
+      "help": "选择毕业年月；在读时填写预计毕业年月。"
+    },
+    {
+      "key": "education.date_range",
+      "sourcePath": "education[*].date_range",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "起止时间",
+      "type": "text",
+      "help": "根据入学和毕业年月自动生成，也可手动填写。"
+    },
+    {
+      "key": "education.education_award_date",
+      "sourcePath": "education[*].education_award_date",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "学历授予日期",
+      "type": "date",
+      "help": "选择学历证书正式授予或取得的具体日期。"
+    },
+    {
+      "key": "education.academic_degree",
+      "sourcePath": "education[*].academic_degree",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "学位",
+      "type": "select",
+      "help": "填写具体学位，例如学士、硕士或博士。",
+      "options": [
+        {
+          "value": "学士",
+          "label": "学士"
+        },
+        {
+          "value": "硕士",
+          "label": "硕士"
+        },
+        {
+          "value": "博士",
+          "label": "博士"
+        },
+        {
+          "value": "无学位",
+          "label": "无学位"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ]
+    },
+    {
+      "key": "education.academic_degree_type",
+      "sourcePath": "education[*].academic_degree_type",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "学位类型",
+      "type": "select",
+      "help": "选择学术学位或专业学位；不要填写学历层次。",
+      "options": [
+        {
+          "value": "学术学位",
+          "label": "学术学位"
+        },
+        {
+          "value": "专业学位",
+          "label": "专业学位"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ]
+    },
+    {
+      "key": "education.academic_degree_category",
+      "sourcePath": "education[*].academic_degree_category",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "学位类别",
+      "type": "text",
+      "help": "填写学位门类与层级，例如工学硕士。"
+    },
+    {
+      "key": "education.education_mode",
+      "sourcePath": "education[*].education_mode",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "教育方式",
+      "type": "select",
+      "help": "选择全日制、非全日制、函授等教育方式。",
+      "options": [
+        {
+          "value": "全日制",
+          "label": "全日制"
+        },
+        {
+          "value": "非全日制",
+          "label": "非全日制"
+        },
+        {
+          "value": "业余",
+          "label": "业余"
+        },
+        {
+          "value": "函授",
+          "label": "函授"
+        },
+        {
+          "value": "成人教育",
+          "label": "成人教育"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ]
+    },
+    {
+      "key": "education.admission_category",
+      "sourcePath": "education[*].admission_category",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "招生类别",
+      "type": "select",
+      "help": "按录取材料选择统招、单招、专升本或定向等类别。",
+      "options": [
+        {
+          "value": "统招",
+          "label": "统招"
+        },
+        {
+          "value": "单招",
+          "label": "单招"
+        },
+        {
+          "value": "专升本",
+          "label": "专升本"
+        },
+        {
+          "value": "定向",
+          "label": "定向"
+        },
+        {
+          "value": "委培",
+          "label": "委培"
+        },
+        {
+          "value": "自主招生",
+          "label": "自主招生"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ]
+    },
+    {
+      "key": "education.is_unified_admission",
+      "sourcePath": "education[*].is_unified_admission",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "是否统招",
+      "type": "select",
+      "help": "选择该教育经历是否属于统一招生。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ]
+    },
+    {
+      "key": "education.gpa",
+      "sourcePath": "education[*].gpa",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "成绩绩点",
+      "type": "number",
+      "help": "填写成绩绩点；建议保留 1 位小数。"
+    },
+    {
+      "key": "education.failed_course_count",
+      "sourcePath": "education[*].failed_course_count",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "挂科数",
+      "type": "number",
+      "help": "填写该教育阶段挂科科目数量，只填数字。"
+    },
+    {
+      "key": "education.class_rank",
+      "sourcePath": "education[*].class_rank",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "班级排名",
+      "type": "number",
+      "help": "填写班级排名百分比数值，例如前 5% 填 5。"
+    },
+    {
+      "key": "education.major_rank",
+      "sourcePath": "education[*].major_rank",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "专业排名",
+      "type": "number",
+      "help": "填写专业排名百分比数值，例如前 5% 填 5。"
+    },
+    {
+      "key": "education.major_person_num",
+      "sourcePath": "education[*].major_person_num",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "专业人数",
+      "type": "number",
+      "help": "填写同年级同专业总人数，只填数字。"
+    },
+    {
+      "key": "education.diploma_number",
+      "sourcePath": "education[*].diploma_number",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "学历证书编号",
+      "type": "text",
+      "help": "按学历证书填写编号；未取得可留空。"
+    },
+    {
+      "key": "education.degree_certificate_number",
+      "sourcePath": "education[*].degree_certificate_number",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "学位证书编号",
+      "type": "text",
+      "help": "按学位证书填写编号；未取得可留空。"
+    },
+    {
+      "key": "education.student_id",
+      "sourcePath": "education[*].student_id",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "学号",
+      "type": "text",
+      "help": "填写该教育阶段的学号。"
+    },
+    {
+      "key": "education.advisor_name",
+      "sourcePath": "education[*].advisor_name",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "导师姓名",
+      "type": "text",
+      "help": "填写导师姓名；没有可留空。"
+    },
+    {
+      "key": "education.lab_name",
+      "sourcePath": "education[*].lab_name",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "实验室名称",
+      "type": "text",
+      "help": "填写所在实验室名称；没有可留空。"
+    },
+    {
+      "key": "education.is_national_key_lab",
+      "sourcePath": "education[*].is_national_key_lab",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "是否国家重点实验室",
+      "type": "select",
+      "help": "按实验室正式认定情况选择。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ]
+    },
+    {
+      "key": "education.is_joint_training",
+      "sourcePath": "education[*].is_joint_training",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "是否联合培养",
+      "type": "select",
+      "help": "选择该教育经历是否属于联合培养项目。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ]
+    },
+    {
+      "key": "education.counselor_name",
+      "sourcePath": "education[*].counselor_name",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "辅导员姓名",
+      "type": "text",
+      "help": "填写辅导员姓名；招聘方未要求时可留空。"
+    },
+    {
+      "key": "education.counselor_contact",
+      "sourcePath": "education[*].counselor_contact",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "辅导员联系方式",
+      "type": "tel",
+      "help": "填写辅导员联系方式；招聘方未要求时可留空。"
+    },
+    {
+      "key": "education.is_overseas_school",
+      "sourcePath": "education[*].is_overseas_school",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "是否海外学校",
+      "type": "select",
+      "help": "选择学校是否位于中国大陆以外。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ]
+    },
+    {
+      "key": "education.description",
+      "sourcePath": "education[*].description",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "教育描述",
+      "type": "textarea",
+      "help": "概述背景、主要工作和结果，优先使用可核实的事实。"
+    },
+    {
+      "key": "education.major_description",
+      "sourcePath": "education[*].major_description",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "专业描述",
+      "type": "textarea",
+      "help": "填写专业描述，只写可核实的事实；没有可留空。"
+    },
+    {
+      "key": "education.major_courses",
+      "sourcePath": "education[*].major_courses",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "专业课程",
+      "type": "textarea",
+      "help": "填写专业课程，只写可核实的事实；没有可留空。"
+    },
+    {
+      "key": "education.research_focus",
+      "sourcePath": "education[*].research_focus",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "研究方向",
+      "type": "textarea",
+      "help": "填写研究方向，只写可核实的事实；没有可留空。"
+    },
+    {
+      "key": "education.graduation_thesis",
+      "sourcePath": "education[*].graduation_thesis",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "毕业论文",
+      "type": "textarea",
+      "help": "填写毕业论文，只写可核实的事实；没有可留空。"
+    },
+    {
+      "key": "education.is_top_up_degree",
+      "sourcePath": "education[*].is_top_up_degree",
+      "section": "education",
+      "sectionLabel": "教育背景",
+      "repeatable": true,
+      "label": "是否专升本",
+      "type": "select",
+      "help": "本科学历通过专升本取得时选择“是”。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ]
+    },
+    {
+      "key": "internships.company",
+      "sourcePath": "internships[*].company",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "实习公司",
+      "type": "text",
+      "help": "填写实习公司；没有或不适用时可留空。"
+    },
+    {
+      "key": "internships.company_size",
+      "sourcePath": "internships[*].company_size",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "公司规模",
+      "type": "select",
+      "help": "选择当时公司的员工人数规模。",
+      "options": [
+        {
+          "value": "1-20 人",
+          "label": "1-20 人"
+        },
+        {
+          "value": "21-99 人",
+          "label": "21-99 人"
+        },
+        {
+          "value": "100-499 人",
+          "label": "100-499 人"
+        },
+        {
+          "value": "500-999 人",
+          "label": "500-999 人"
+        },
+        {
+          "value": "1000-9999 人",
+          "label": "1000-9999 人"
+        },
+        {
+          "value": "10000 人以上",
+          "label": "10000 人以上"
+        }
+      ]
+    },
+    {
+      "key": "internships.is_overseas_experience",
+      "sourcePath": "internships[*].is_overseas_experience",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "是否海外经历",
+      "type": "select",
+      "help": "选择该经历是否发生在中国大陆以外。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ]
+    },
+    {
+      "key": "internships.department",
+      "sourcePath": "internships[*].department",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "部门",
+      "type": "text",
+      "help": "填写部门；没有或不适用时可留空。"
+    },
+    {
+      "key": "internships.position",
+      "sourcePath": "internships[*].position",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "实习职位",
+      "type": "text",
+      "help": "填写当时的岗位或职务名称。"
+    },
+    {
+      "key": "internships.start_date",
+      "sourcePath": "internships[*].start_date",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "开始时间",
+      "type": "month",
+      "help": "选择开始年月。"
+    },
+    {
+      "key": "internships.end_date",
+      "sourcePath": "internships[*].end_date",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "结束时间",
+      "type": "month",
+      "help": "选择结束年月；仍在进行时可按页面支持选择“至今”。"
+    },
+    {
+      "key": "internships.date_range",
+      "sourcePath": "internships[*].date_range",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "起止时间",
+      "type": "text",
+      "help": "根据开始和结束年月自动生成，也可手动填写。"
+    },
+    {
+      "key": "internships.address",
+      "sourcePath": "internships[*].address",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "实习地址",
+      "type": "text",
+      "help": "选择或填写实际所在地区。"
+    },
+    {
+      "key": "internships.industry",
+      "sourcePath": "internships[*].industry",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "所属行业",
+      "type": "select",
+      "help": "选择该经历所属行业。",
+      "options": [
+        {
+          "value": "互联网/IT",
+          "label": "互联网/IT"
+        },
+        {
+          "value": "金融",
+          "label": "金融"
+        },
+        {
+          "value": "制造业",
+          "label": "制造业"
+        },
+        {
+          "value": "建筑/房地产",
+          "label": "建筑/房地产"
+        },
+        {
+          "value": "教育/培训",
+          "label": "教育/培训"
+        },
+        {
+          "value": "医疗/医药",
+          "label": "医疗/医药"
+        },
+        {
+          "value": "消费品/零售",
+          "label": "消费品/零售"
+        },
+        {
+          "value": "物流/交通",
+          "label": "物流/交通"
+        },
+        {
+          "value": "能源/化工",
+          "label": "能源/化工"
+        },
+        {
+          "value": "政府/公共事业",
+          "label": "政府/公共事业"
+        },
+        {
+          "value": "文化/传媒",
+          "label": "文化/传媒"
+        },
+        {
+          "value": "专业服务",
+          "label": "专业服务"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ]
+    },
+    {
+      "key": "internships.employment_nature",
+      "sourcePath": "internships[*].employment_nature",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "用工性质",
+      "type": "select",
+      "help": "选择实习、全职、兼职、劳务或外包等实际用工性质。",
+      "options": [
+        {
+          "value": "实习",
+          "label": "实习"
+        },
+        {
+          "value": "兼职",
+          "label": "兼职"
+        },
+        {
+          "value": "外包",
+          "label": "外包"
+        },
+        {
+          "value": "合同制",
+          "label": "合同制"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ]
+    },
+    {
+      "key": "internships.salary_year",
+      "sourcePath": "internships[*].salary_year",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "职位年薪",
+      "type": "number",
+      "help": "填写该实习岗位折算或约定的税前年薪，单位为元。"
+    },
+    {
+      "key": "internships.reference_name",
+      "sourcePath": "internships[*].reference_name",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "证明人姓名",
+      "type": "text",
+      "help": "填写可核实该经历的证明人姓名；无要求可留空。"
+    },
+    {
+      "key": "internships.reference_contact",
+      "sourcePath": "internships[*].reference_contact",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "证明人联系方式",
+      "type": "tel",
+      "help": "填写证明人的有效联系方式；无要求可留空。"
+    },
+    {
+      "key": "internships.reference_title",
+      "sourcePath": "internships[*].reference_title",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "证明人职位",
+      "type": "text",
+      "help": "填写证明人当时的职位；无要求可留空。"
+    },
+    {
+      "key": "internships.description",
+      "sourcePath": "internships[*].description",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "实习描述",
+      "type": "textarea",
+      "help": "概述背景、主要工作和结果，优先使用可核实的事实。"
+    },
+    {
+      "key": "internships.departure_reason",
+      "sourcePath": "internships[*].departure_reason",
+      "section": "internships",
+      "sectionLabel": "实习经历",
+      "repeatable": true,
+      "label": "离职原因",
+      "type": "textarea",
+      "help": "客观简要说明离开该岗位的原因。"
+    },
+    {
+      "key": "projects.name",
+      "sourcePath": "projects[*].name",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "项目名称",
+      "type": "text",
+      "help": "填写该项的正式名称。"
+    },
+    {
+      "key": "projects.team_size",
+      "sourcePath": "projects[*].team_size",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "团队规模",
+      "type": "select",
+      "help": "选择项目参与团队的人数规模。",
+      "options": [
+        {
+          "value": "1-5 人",
+          "label": "1-5 人"
+        },
+        {
+          "value": "6-10 人",
+          "label": "6-10 人"
+        },
+        {
+          "value": "11-20 人",
+          "label": "11-20 人"
+        },
+        {
+          "value": "21-50 人",
+          "label": "21-50 人"
+        },
+        {
+          "value": "51-100 人",
+          "label": "51-100 人"
+        },
+        {
+          "value": "100 人以上",
+          "label": "100 人以上"
+        }
+      ]
+    },
+    {
+      "key": "projects.is_overseas_experience",
+      "sourcePath": "projects[*].is_overseas_experience",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "是否海外经历",
+      "type": "select",
+      "help": "选择该经历是否发生在中国大陆以外。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ]
+    },
+    {
+      "key": "projects.role",
+      "sourcePath": "projects[*].role",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "项目职务",
+      "type": "text",
+      "help": "填写项目职务；没有或不适用时可留空。"
+    },
+    {
+      "key": "projects.practice_method",
+      "sourcePath": "projects[*].practice_method",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "实践方式",
+      "type": "select",
+      "help": "按实际情况选择实践方式；无法判断时可留空。",
+      "options": [
+        {
+          "value": "课程设计",
+          "label": "课程设计"
+        },
+        {
+          "value": "科研实践",
+          "label": "科研实践"
+        },
+        {
+          "value": "企业项目",
+          "label": "企业项目"
+        },
+        {
+          "value": "个人项目",
+          "label": "个人项目"
+        },
+        {
+          "value": "其他",
+          "label": "其他"
+        }
+      ]
+    },
+    {
+      "key": "projects.start_date",
+      "sourcePath": "projects[*].start_date",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "开始时间",
+      "type": "month",
+      "help": "选择开始年月。"
+    },
+    {
+      "key": "projects.end_date",
+      "sourcePath": "projects[*].end_date",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "结束时间",
+      "type": "month",
+      "help": "选择结束年月；仍在进行时可按页面支持选择“至今”。"
+    },
+    {
+      "key": "projects.date_range",
+      "sourcePath": "projects[*].date_range",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "起止时间",
+      "type": "text",
+      "help": "根据开始和结束年月自动生成，也可手动填写。"
+    },
+    {
+      "key": "projects.address",
+      "sourcePath": "projects[*].address",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "项目地址",
+      "type": "text",
+      "help": "选择或填写实际所在地区。"
+    },
+    {
+      "key": "projects.project_link",
+      "sourcePath": "projects[*].project_link",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "项目链接",
+      "type": "url",
+      "help": "填写项目链接的完整链接。"
+    },
+    {
+      "key": "projects.reference_name",
+      "sourcePath": "projects[*].reference_name",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "证明人姓名",
+      "type": "text",
+      "help": "填写可核实该经历的证明人姓名；无要求可留空。"
+    },
+    {
+      "key": "projects.reference_contact",
+      "sourcePath": "projects[*].reference_contact",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "证明人联系方式",
+      "type": "tel",
+      "help": "填写证明人的有效联系方式；无要求可留空。"
+    },
+    {
+      "key": "projects.reference_title",
+      "sourcePath": "projects[*].reference_title",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "证明人职位",
+      "type": "text",
+      "help": "填写证明人当时的职位；无要求可留空。"
+    },
+    {
+      "key": "projects.description",
+      "sourcePath": "projects[*].description",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "项目描述",
+      "type": "textarea",
+      "help": "概述背景、主要工作和结果，优先使用可核实的事实。"
+    },
+    {
+      "key": "projects.responsibilities",
+      "sourcePath": "projects[*].responsibilities",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "项目职责",
+      "type": "textarea",
+      "help": "说明本人承担的职责和具体贡献。"
+    },
+    {
+      "key": "projects.project_result",
+      "sourcePath": "projects[*].project_result",
+      "section": "projects",
+      "sectionLabel": "项目经历",
+      "repeatable": true,
+      "label": "项目成果",
+      "type": "textarea",
+      "help": "填写项目成果，只写可核实的事实；没有可留空。"
+    },
+    {
+      "key": "cadre_experiences.organization",
+      "sourcePath": "cadre_experiences[*].organization",
+      "section": "cadre_experiences",
+      "sectionLabel": "校园经历",
+      "repeatable": true,
+      "label": "组织名称",
+      "type": "text",
+      "help": "填写组织或机构的官方名称。"
+    },
+    {
+      "key": "cadre_experiences.level",
+      "sourcePath": "cadre_experiences[*].level",
+      "section": "cadre_experiences",
+      "sectionLabel": "校园经历",
+      "repeatable": true,
+      "label": "级别",
+      "type": "select",
+      "help": "按实际情况选择级别；无法判断时可留空。",
+      "options": [
+        {
+          "value": "学校级",
+          "label": "学校级"
+        },
+        {
+          "value": "院系级",
+          "label": "院系级"
+        },
+        {
+          "value": "班级",
+          "label": "班级"
+        },
+        {
+          "value": "社团级",
+          "label": "社团级"
+        }
+      ]
+    },
+    {
+      "key": "cadre_experiences.position",
+      "sourcePath": "cadre_experiences[*].position",
+      "section": "cadre_experiences",
+      "sectionLabel": "校园经历",
+      "repeatable": true,
+      "label": "职位",
+      "type": "text",
+      "help": "填写当时的岗位或职务名称。"
+    },
+    {
+      "key": "cadre_experiences.start_date",
+      "sourcePath": "cadre_experiences[*].start_date",
+      "section": "cadre_experiences",
+      "sectionLabel": "校园经历",
+      "repeatable": true,
+      "label": "开始时间",
+      "type": "month",
+      "help": "选择开始年月。"
+    },
+    {
+      "key": "cadre_experiences.end_date",
+      "sourcePath": "cadre_experiences[*].end_date",
+      "section": "cadre_experiences",
+      "sectionLabel": "校园经历",
+      "repeatable": true,
+      "label": "结束时间",
+      "type": "month",
+      "help": "选择结束年月；仍在进行时可按页面支持选择“至今”。"
+    },
+    {
+      "key": "cadre_experiences.date_range",
+      "sourcePath": "cadre_experiences[*].date_range",
+      "section": "cadre_experiences",
+      "sectionLabel": "校园经历",
+      "repeatable": true,
+      "label": "起止时间",
+      "type": "text",
+      "help": "根据开始和结束年月自动生成，也可手动填写。"
+    },
+    {
+      "key": "cadre_experiences.work_content",
+      "sourcePath": "cadre_experiences[*].work_content",
+      "section": "cadre_experiences",
+      "sectionLabel": "校园经历",
+      "repeatable": true,
+      "label": "工作内容",
+      "type": "textarea",
+      "help": "填写工作内容，只写可核实的事实；没有可留空。"
+    },
+    {
+      "key": "cadre_experiences.personal_responsibility",
+      "sourcePath": "cadre_experiences[*].personal_responsibility",
+      "section": "cadre_experiences",
+      "sectionLabel": "校园经历",
+      "repeatable": true,
+      "label": "本人职责",
+      "type": "textarea",
+      "help": "填写本人职责，只写可核实的事实；没有可留空。"
+    },
+    {
+      "key": "work_experience.company",
+      "sourcePath": "work_experience[*].company",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "公司",
+      "type": "text",
+      "help": "填写公司；没有或不适用时可留空。"
+    },
+    {
+      "key": "work_experience.company_size",
+      "sourcePath": "work_experience[*].company_size",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "公司规模",
+      "type": "select",
+      "help": "选择当时公司的员工人数规模。",
+      "options": [
+        {
+          "value": "1-20 人",
+          "label": "1-20 人"
+        },
+        {
+          "value": "21-99 人",
+          "label": "21-99 人"
+        },
+        {
+          "value": "100-499 人",
+          "label": "100-499 人"
+        },
+        {
+          "value": "500-999 人",
+          "label": "500-999 人"
+        },
+        {
+          "value": "1000-9999 人",
+          "label": "1000-9999 人"
+        },
+        {
+          "value": "10000 人以上",
+          "label": "10000 人以上"
+        }
+      ]
+    },
+    {
+      "key": "work_experience.is_overseas_experience",
+      "sourcePath": "work_experience[*].is_overseas_experience",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "是否海外经历",
+      "type": "select",
+      "help": "选择该经历是否发生在中国大陆以外。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ]
+    },
+    {
+      "key": "work_experience.department",
+      "sourcePath": "work_experience[*].department",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "部门",
+      "type": "text",
+      "help": "填写部门；没有或不适用时可留空。"
+    },
+    {
+      "key": "work_experience.position",
+      "sourcePath": "work_experience[*].position",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "职位",
+      "type": "text",
+      "help": "填写当时的岗位或职务名称。"
+    },
+    {
+      "key": "work_experience.start_date",
+      "sourcePath": "work_experience[*].start_date",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "开始时间",
+      "type": "month",
+      "help": "选择开始年月。"
+    },
+    {
+      "key": "work_experience.end_date",
+      "sourcePath": "work_experience[*].end_date",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "结束时间",
+      "type": "month",
+      "help": "选择结束年月；仍在进行时可按页面支持选择“至今”。"
+    },
+    {
+      "key": "work_experience.date_range",
+      "sourcePath": "work_experience[*].date_range",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "起止时间",
+      "type": "text",
+      "help": "根据开始和结束年月自动生成，也可手动填写。"
+    },
+    {
+      "key": "work_experience.description",
+      "sourcePath": "work_experience[*].description",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "工作描述",
+      "type": "textarea",
+      "help": "概述背景、主要工作和结果，优先使用可核实的事实。"
+    },
+    {
+      "key": "work_experience.target_city",
+      "sourcePath": "work_experience[*].target_city",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "工作城市",
+      "type": "text",
+      "help": "填写工作城市；没有或不适用时可留空。"
+    },
+    {
+      "key": "work_experience.industry",
+      "sourcePath": "work_experience[*].industry",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "工作行业",
+      "type": "text",
+      "help": "选择该经历所属行业。"
+    },
+    {
+      "key": "work_experience.employment_nature",
+      "sourcePath": "work_experience[*].employment_nature",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "用工性质",
+      "type": "text",
+      "help": "选择实习、全职、兼职、劳务或外包等实际用工性质。"
+    },
+    {
+      "key": "work_experience.salary",
+      "sourcePath": "work_experience[*].salary",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "月薪",
+      "type": "number",
+      "help": "填写税前月薪，单位为元，只填数字。"
+    },
+    {
+      "key": "work_experience.salary_year",
+      "sourcePath": "work_experience[*].salary_year",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "年薪薪资",
+      "type": "number",
+      "help": "填写税前年薪，单位为元，只填数字。"
+    },
+    {
+      "key": "work_experience.reference_name",
+      "sourcePath": "work_experience[*].reference_name",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "证明人姓名",
+      "type": "text",
+      "help": "填写可核实该经历的证明人姓名；无要求可留空。"
+    },
+    {
+      "key": "work_experience.reference_contact",
+      "sourcePath": "work_experience[*].reference_contact",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "证明人联系方式",
+      "type": "tel",
+      "help": "填写证明人的有效联系方式；无要求可留空。"
+    },
+    {
+      "key": "work_experience.reference_title",
+      "sourcePath": "work_experience[*].reference_title",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "证明人职位",
+      "type": "text",
+      "help": "填写证明人当时的职位；无要求可留空。"
+    },
+    {
+      "key": "work_experience.departure_reason",
+      "sourcePath": "work_experience[*].departure_reason",
+      "section": "work_experience",
+      "sectionLabel": "工作经历",
+      "repeatable": true,
+      "label": "离职原因",
+      "type": "textarea",
+      "help": "客观简要说明离开该岗位的原因。"
+    },
+    {
+      "key": "social_practices.organization",
+      "sourcePath": "social_practices[*].organization",
+      "section": "social_practices",
+      "sectionLabel": "社会实践",
+      "repeatable": true,
+      "label": "实践单位",
+      "type": "text",
+      "help": "填写组织或机构的官方名称。"
+    },
+    {
+      "key": "social_practices.position",
+      "sourcePath": "social_practices[*].position",
+      "section": "social_practices",
+      "sectionLabel": "社会实践",
+      "repeatable": true,
+      "label": "担任职务",
+      "type": "text",
+      "help": "填写当时的岗位或职务名称。"
+    },
+    {
+      "key": "social_practices.practice_type",
+      "sourcePath": "social_practices[*].practice_type",
+      "section": "social_practices",
+      "sectionLabel": "社会实践",
+      "repeatable": true,
+      "label": "实践类型",
+      "type": "text",
+      "help": "填写实践类型；没有或不适用时可留空。"
+    },
+    {
+      "key": "social_practices.start_date",
+      "sourcePath": "social_practices[*].start_date",
+      "section": "social_practices",
+      "sectionLabel": "社会实践",
+      "repeatable": true,
+      "label": "开始时间",
+      "type": "month",
+      "help": "选择开始年月。"
+    },
+    {
+      "key": "social_practices.end_date",
+      "sourcePath": "social_practices[*].end_date",
+      "section": "social_practices",
+      "sectionLabel": "社会实践",
+      "repeatable": true,
+      "label": "结束时间",
+      "type": "month",
+      "help": "选择结束年月；仍在进行时可按页面支持选择“至今”。"
+    },
+    {
+      "key": "social_practices.date_range",
+      "sourcePath": "social_practices[*].date_range",
+      "section": "social_practices",
+      "sectionLabel": "社会实践",
+      "repeatable": true,
+      "label": "起止时间",
+      "type": "text",
+      "help": "根据开始和结束年月自动生成，也可手动填写。"
+    },
+    {
+      "key": "social_practices.address",
+      "sourcePath": "social_practices[*].address",
+      "section": "social_practices",
+      "sectionLabel": "社会实践",
+      "repeatable": true,
+      "label": "实践地点",
+      "type": "text",
+      "help": "选择或填写实际所在地区。"
+    },
+    {
+      "key": "social_practices.description",
+      "sourcePath": "social_practices[*].description",
+      "section": "social_practices",
+      "sectionLabel": "社会实践",
+      "repeatable": true,
+      "label": "实践描述",
+      "type": "textarea",
+      "help": "概述背景、主要工作和结果，优先使用可核实的事实。"
+    },
+    {
+      "key": "social_practices.responsibilities",
+      "sourcePath": "social_practices[*].responsibilities",
+      "section": "social_practices",
+      "sectionLabel": "社会实践",
+      "repeatable": true,
+      "label": "本人职责",
+      "type": "textarea",
+      "help": "说明本人承担的职责和具体贡献。"
+    },
+    {
+      "key": "social_practices.achievement",
+      "sourcePath": "social_practices[*].achievement",
+      "section": "social_practices",
+      "sectionLabel": "社会实践",
+      "repeatable": true,
+      "label": "实践成果",
+      "type": "textarea",
+      "help": "填写可核实的成果，能量化时注明口径。"
+    },
+    {
+      "key": "skills.technical",
+      "sourcePath": "skills.technical",
+      "section": "skills",
+      "sectionLabel": "技能专长",
+      "repeatable": false,
+      "label": "技术技能",
+      "type": "textarea",
+      "help": "填写技术技能，只写可核实的事实；没有可留空。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-skills-single-technical",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "skills.language",
+      "sourcePath": "skills.language",
+      "section": "skills",
+      "sectionLabel": "技能专长",
+      "repeatable": false,
+      "label": "语言能力",
+      "type": "textarea",
+      "help": "填写语言能力，只写可核实的事实；没有可留空。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-skills-single-language",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "skills.software",
+      "sourcePath": "skills.software",
+      "section": "skills",
+      "sectionLabel": "技能专长",
+      "repeatable": false,
+      "label": "软件技能",
+      "type": "textarea",
+      "help": "填写软件技能，只写可核实的事实；没有可留空。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-skills-single-software",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "skills.certificate",
+      "sourcePath": "skills.certificate",
+      "section": "skills",
+      "sectionLabel": "技能专长",
+      "repeatable": false,
+      "label": "证书认证",
+      "type": "textarea",
+      "help": "填写证书认证，只写可核实的事实；没有可留空。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-skills-single-certificate",
+        "readOnly": true
+      }
+    },
+    {
+      "key": "skills.soft",
+      "sourcePath": "skills.soft",
+      "section": "skills",
+      "sectionLabel": "技能专长",
+      "repeatable": false,
+      "label": "软技能",
+      "type": "textarea",
+      "help": "填写软技能，只写可核实的事实；没有可留空。",
+      "referenceObservation": {
+        "date": "2026-10-25",
+        "controlId": "resume-field-skills-single-soft",
+        "readOnly": false
+      }
+    },
+    {
+      "key": "certificate.certificate_name",
+      "sourcePath": "certificate[*].certificate_name",
+      "section": "certificate",
+      "sectionLabel": "证书",
+      "repeatable": true,
+      "label": "资质证书名称",
+      "type": "text",
+      "help": "填写资质证书名称；没有或不适用时可留空。"
+    },
+    {
+      "key": "certificate.certificate_type",
+      "sourcePath": "certificate[*].certificate_type",
+      "section": "certificate",
+      "sectionLabel": "证书",
+      "repeatable": true,
+      "label": "资质证书类型",
+      "type": "text",
+      "help": "填写资质证书类型；没有或不适用时可留空。"
+    },
+    {
+      "key": "certificate.certificate_date",
+      "sourcePath": "certificate[*].certificate_date",
+      "section": "certificate",
+      "sectionLabel": "证书",
+      "repeatable": true,
+      "label": "证书获取时间",
+      "type": "date",
+      "help": "选择证书对应的具体日期。"
+    },
+    {
+      "key": "certificate.number",
+      "sourcePath": "certificate[*].number",
+      "section": "certificate",
+      "sectionLabel": "证书",
+      "repeatable": true,
+      "label": "证书编号",
+      "type": "text",
+      "help": "填写证书上的编号；招聘方不要求时可留空。"
+    },
+    {
+      "key": "certificate.issuer",
+      "sourcePath": "certificate[*].issuer",
+      "section": "certificate",
+      "sectionLabel": "证书",
+      "repeatable": true,
+      "label": "证书颁发机构",
+      "type": "text",
+      "help": "填写证书上记载的正式颁发机构。"
+    },
+    {
+      "key": "certificate.score",
+      "sourcePath": "certificate[*].score",
+      "section": "certificate",
+      "sectionLabel": "证书",
+      "repeatable": true,
+      "label": "证书成绩",
+      "type": "text",
+      "help": "按证书记载填写成绩和量表，不换算或估算。"
+    },
+    {
+      "key": "certificate.valid_until",
+      "sourcePath": "certificate[*].valid_until",
+      "section": "certificate",
+      "sectionLabel": "证书",
+      "repeatable": true,
+      "label": "证书有效期",
+      "type": "text",
+      "help": "按证书记载填写有效期；只有明确长期有效时才填写长期有效。"
+    },
+    {
+      "key": "certificate.description",
+      "sourcePath": "certificate[*].description",
+      "section": "certificate",
+      "sectionLabel": "证书",
+      "repeatable": true,
+      "label": "证书描述",
+      "type": "textarea",
+      "help": "概述背景、主要工作和结果，优先使用可核实的事实。"
+    },
+    {
+      "key": "language_skills.language_type",
+      "sourcePath": "language_skills[*].language_type",
+      "section": "language_skills",
+      "sectionLabel": "外语能力",
+      "repeatable": true,
+      "label": "语言种类",
+      "type": "text",
+      "help": "填写语言种类；没有或不适用时可留空。"
+    },
+    {
+      "key": "language_skills.acquired_at",
+      "sourcePath": "language_skills[*].acquired_at",
+      "section": "language_skills",
+      "sectionLabel": "外语能力",
+      "repeatable": true,
+      "label": "获得时间",
+      "type": "date",
+      "help": "选择外语能力对应的具体日期。"
+    },
+    {
+      "key": "language_skills.certificate_name",
+      "sourcePath": "language_skills[*].certificate_name",
+      "section": "language_skills",
+      "sectionLabel": "外语能力",
+      "repeatable": true,
+      "label": "证书名称",
+      "type": "text",
+      "help": "填写证书名称；没有或不适用时可留空。"
+    },
+    {
+      "key": "language_skills.certificate_score",
+      "sourcePath": "language_skills[*].certificate_score",
+      "section": "language_skills",
+      "sectionLabel": "外语能力",
+      "repeatable": true,
+      "label": "成绩",
+      "type": "text",
+      "help": "填写成绩；没有或不适用时可留空。"
+    },
+    {
+      "key": "language_skills.proficiency_level",
+      "sourcePath": "language_skills[*].proficiency_level",
+      "section": "language_skills",
+      "sectionLabel": "外语能力",
+      "repeatable": true,
+      "label": "掌握程度",
+      "type": "text",
+      "help": "填写掌握程度；没有或不适用时可留空。"
+    },
+    {
+      "key": "language_skills.listening_speaking",
+      "sourcePath": "language_skills[*].listening_speaking",
+      "section": "language_skills",
+      "sectionLabel": "外语能力",
+      "repeatable": true,
+      "label": "听说能力",
+      "type": "text",
+      "help": "填写听说能力；没有或不适用时可留空。"
+    },
+    {
+      "key": "language_skills.reading_writing",
+      "sourcePath": "language_skills[*].reading_writing",
+      "section": "language_skills",
+      "sectionLabel": "外语能力",
+      "repeatable": true,
+      "label": "读写能力",
+      "type": "text",
+      "help": "填写读写能力；没有或不适用时可留空。"
+    },
+    {
+      "key": "family_relations.name",
+      "sourcePath": "family_relations[*].name",
+      "section": "family_relations",
+      "sectionLabel": "家庭情况",
+      "repeatable": true,
+      "label": "姓名",
+      "type": "text",
+      "help": "填写该项的正式名称。"
+    },
+    {
+      "key": "family_relations.relation",
+      "sourcePath": "family_relations[*].relation",
+      "section": "family_relations",
+      "sectionLabel": "家庭情况",
+      "repeatable": true,
+      "label": "关系",
+      "type": "text",
+      "help": "填写关系；没有或不适用时可留空。"
+    },
+    {
+      "key": "family_relations.birth_date",
+      "sourcePath": "family_relations[*].birth_date",
+      "section": "family_relations",
+      "sectionLabel": "家庭情况",
+      "repeatable": true,
+      "label": "出生日期",
+      "type": "date",
+      "help": "选择出生的具体日期。"
+    },
+    {
+      "key": "family_relations.age",
+      "sourcePath": "family_relations[*].age",
+      "section": "family_relations",
+      "sectionLabel": "家庭情况",
+      "repeatable": true,
+      "label": "年龄",
+      "type": "number",
+      "help": "填写周岁，只填数字。"
+    },
+    {
+      "key": "family_relations.gender",
+      "sourcePath": "family_relations[*].gender",
+      "section": "family_relations",
+      "sectionLabel": "家庭情况",
+      "repeatable": true,
+      "label": "性别",
+      "type": "text",
+      "help": "填写性别；没有或不适用时可留空。"
+    },
+    {
+      "key": "family_relations.education_level",
+      "sourcePath": "family_relations[*].education_level",
+      "section": "family_relations",
+      "sectionLabel": "家庭情况",
+      "repeatable": true,
+      "label": "教育程度",
+      "type": "text",
+      "help": "填写该家庭成员的实际教育程度；招聘方未要求可留空。"
+    },
+    {
+      "key": "family_relations.ethnicity",
+      "sourcePath": "family_relations[*].ethnicity",
+      "section": "family_relations",
+      "sectionLabel": "家庭情况",
+      "repeatable": true,
+      "label": "民族",
+      "type": "text",
+      "help": "填写民族；没有或不适用时可留空。"
+    },
+    {
+      "key": "family_relations.phone",
+      "sourcePath": "family_relations[*].phone",
+      "section": "family_relations",
+      "sectionLabel": "家庭情况",
+      "repeatable": true,
+      "label": "联系电话",
+      "type": "tel",
+      "help": "填写常用联系电话。"
+    },
+    {
+      "key": "family_relations.id_card",
+      "sourcePath": "family_relations[*].id_card",
+      "section": "family_relations",
+      "sectionLabel": "家庭情况",
+      "repeatable": true,
+      "label": "身份证号",
+      "type": "text",
+      "help": "仅在招聘方确有需要时填写证件号码。"
+    },
+    {
+      "key": "family_relations.company",
+      "sourcePath": "family_relations[*].company",
+      "section": "family_relations",
+      "sectionLabel": "家庭情况",
+      "repeatable": true,
+      "label": "工作单位",
+      "type": "text",
+      "help": "填写工作单位；没有或不适用时可留空。"
+    },
+    {
+      "key": "family_relations.has_relative_in_target_company",
+      "sourcePath": "family_relations[*].has_relative_in_target_company",
+      "section": "family_relations",
+      "sectionLabel": "家庭情况",
+      "repeatable": true,
+      "label": "是否在当前单位任职",
+      "type": "select",
+      "help": "按实际情况选择是否在当前单位任职；无法判断时可留空。",
+      "options": [
+        {
+          "value": "true",
+          "label": "是"
+        },
+        {
+          "value": "false",
+          "label": "否"
+        }
+      ]
+    },
+    {
+      "key": "family_relations.position",
+      "sourcePath": "family_relations[*].position",
+      "section": "family_relations",
+      "sectionLabel": "家庭情况",
+      "repeatable": true,
+      "label": "职位",
+      "type": "text",
+      "help": "填写当时的岗位或职务名称。"
+    },
+    {
+      "key": "family_relations.political_status",
+      "sourcePath": "family_relations[*].political_status",
+      "section": "family_relations",
+      "sectionLabel": "家庭情况",
+      "repeatable": true,
+      "label": "政治面貌",
+      "type": "text",
+      "help": "按本人实际情况选择政治面貌。"
+    },
+    {
+      "key": "family_relations.address",
+      "sourcePath": "family_relations[*].address",
+      "section": "family_relations",
+      "sectionLabel": "家庭情况",
+      "repeatable": true,
+      "label": "联系地址",
+      "type": "text",
+      "help": "选择或填写实际所在地区。"
+    },
+    {
+      "key": "awards.name",
+      "sourcePath": "awards[*].name",
+      "section": "awards",
+      "sectionLabel": "获奖经历",
+      "repeatable": true,
+      "label": "奖项名称",
+      "type": "text",
+      "help": "填写该项的正式名称。"
+    },
+    {
+      "key": "awards.organization",
+      "sourcePath": "awards[*].organization",
+      "section": "awards",
+      "sectionLabel": "获奖经历",
+      "repeatable": true,
+      "label": "颁发机构",
+      "type": "text",
+      "help": "填写组织或机构的官方名称。"
+    },
+    {
+      "key": "awards.date",
+      "sourcePath": "awards[*].date",
+      "section": "awards",
+      "sectionLabel": "获奖经历",
+      "repeatable": true,
+      "label": "获奖时间",
+      "type": "date",
+      "help": "选择对应事项发生的具体日期。"
+    },
+    {
+      "key": "awards.end_date",
+      "sourcePath": "awards[*].end_date",
+      "section": "awards",
+      "sectionLabel": "获奖经历",
+      "repeatable": true,
+      "label": "结束时间",
+      "type": "date",
+      "help": "选择结束年月；仍在进行时可按页面支持选择“至今”。"
+    },
+    {
+      "key": "awards.date_range",
+      "sourcePath": "awards[*].date_range",
+      "section": "awards",
+      "sectionLabel": "获奖经历",
+      "repeatable": true,
+      "label": "起止时间",
+      "type": "text",
+      "help": "根据开始和结束年月自动生成，也可手动填写。"
+    },
+    {
+      "key": "awards.level",
+      "sourcePath": "awards[*].level",
+      "section": "awards",
+      "sectionLabel": "获奖经历",
+      "repeatable": true,
+      "label": "奖项级别",
+      "type": "text",
+      "help": "填写奖项级别；没有或不适用时可留空。"
+    },
+    {
+      "key": "awards.award_type",
+      "sourcePath": "awards[*].award_type",
+      "section": "awards",
+      "sectionLabel": "获奖经历",
+      "repeatable": true,
+      "label": "奖励类型",
+      "type": "text",
+      "help": "填写奖励类型；没有或不适用时可留空。"
+    },
+    {
+      "key": "awards.award_level",
+      "sourcePath": "awards[*].award_level",
+      "section": "awards",
+      "sectionLabel": "获奖经历",
+      "repeatable": true,
+      "label": "奖励等级",
+      "type": "text",
+      "help": "填写奖励等级；没有或不适用时可留空。"
+    },
+    {
+      "key": "awards.description",
+      "sourcePath": "awards[*].description",
+      "section": "awards",
+      "sectionLabel": "获奖经历",
+      "repeatable": true,
+      "label": "获奖描述",
+      "type": "textarea",
+      "help": "概述背景、主要工作和结果，优先使用可核实的事实。"
+    },
+    {
+      "key": "patents.title",
+      "sourcePath": "patents[*].title",
+      "section": "patents",
+      "sectionLabel": "专利信息",
+      "repeatable": true,
+      "label": "专利名称",
+      "type": "text",
+      "help": "填写专利名称；没有或不适用时可留空。"
+    },
+    {
+      "key": "patents.patent_number",
+      "sourcePath": "patents[*].patent_number",
+      "section": "patents",
+      "sectionLabel": "专利信息",
+      "repeatable": true,
+      "label": "专利号",
+      "type": "text",
+      "help": "填写专利号；没有或不适用时可留空。"
+    },
+    {
+      "key": "patents.applicant_date",
+      "sourcePath": "patents[*].applicant_date",
+      "section": "patents",
+      "sectionLabel": "专利信息",
+      "repeatable": true,
+      "label": "申请日期",
+      "type": "date",
+      "help": "选择专利对应的具体日期。"
+    },
+    {
+      "key": "patents.status",
+      "sourcePath": "patents[*].status",
+      "section": "patents",
+      "sectionLabel": "专利信息",
+      "repeatable": true,
+      "label": "专利状态",
+      "type": "text",
+      "help": "填写专利状态；没有或不适用时可留空。"
+    },
+    {
+      "key": "patents.inventors",
+      "sourcePath": "patents[*].inventors",
+      "section": "patents",
+      "sectionLabel": "专利信息",
+      "repeatable": true,
+      "label": "发明人",
+      "type": "text",
+      "help": "填写发明人；没有或不适用时可留空。"
+    },
+    {
+      "key": "patents.description",
+      "sourcePath": "patents[*].description",
+      "section": "patents",
+      "sectionLabel": "专利信息",
+      "repeatable": true,
+      "label": "专利描述",
+      "type": "textarea",
+      "help": "概述背景、主要工作和结果，优先使用可核实的事实。"
+    },
+    {
+      "key": "publications.title",
+      "sourcePath": "publications[*].title",
+      "section": "publications",
+      "sectionLabel": "论文发表",
+      "repeatable": true,
+      "label": "论文标题",
+      "type": "text",
+      "help": "填写论文标题；没有或不适用时可留空。"
+    },
+    {
+      "key": "publications.journal",
+      "sourcePath": "publications[*].journal",
+      "section": "publications",
+      "sectionLabel": "论文发表",
+      "repeatable": true,
+      "label": "发表期刊",
+      "type": "text",
+      "help": "填写发表期刊；没有或不适用时可留空。"
+    },
+    {
+      "key": "publications.authors",
+      "sourcePath": "publications[*].authors",
+      "section": "publications",
+      "sectionLabel": "论文发表",
+      "repeatable": true,
+      "label": "作者",
+      "type": "text",
+      "help": "填写作者；没有或不适用时可留空。"
+    },
+    {
+      "key": "publications.journal_issue",
+      "sourcePath": "publications[*].journal_issue",
+      "section": "publications",
+      "sectionLabel": "论文发表",
+      "repeatable": true,
+      "label": "期刊卷期",
+      "type": "text",
+      "help": "填写期刊卷期；没有或不适用时可留空。"
+    },
+    {
+      "key": "publications.impact_factor",
+      "sourcePath": "publications[*].impact_factor",
+      "section": "publications",
+      "sectionLabel": "论文发表",
+      "repeatable": true,
+      "label": "影响因子",
+      "type": "number",
+      "help": "填写论文发表时或招聘方指定口径的影响因子。"
+    },
+    {
+      "key": "publications.author_order",
+      "sourcePath": "publications[*].author_order",
+      "section": "publications",
+      "sectionLabel": "论文发表",
+      "repeatable": true,
+      "label": "作者顺序",
+      "type": "select",
+      "help": "选择本人在论文署名中的顺序。",
+      "options": [
+        {
+          "value": "第一作者",
+          "label": "第一作者"
+        },
+        {
+          "value": "共同第一作者",
+          "label": "共同第一作者"
+        },
+        {
+          "value": "第二作者",
+          "label": "第二作者"
+        },
+        {
+          "value": "第三作者",
+          "label": "第三作者"
+        },
+        {
+          "value": "第四作者及以后",
+          "label": "第四作者及以后"
+        },
+        {
+          "value": "通讯作者",
+          "label": "通讯作者"
+        }
+      ]
+    },
+    {
+      "key": "publications.publish_date",
+      "sourcePath": "publications[*].publish_date",
+      "section": "publications",
+      "sectionLabel": "论文发表",
+      "repeatable": true,
+      "label": "发表时间",
+      "type": "date",
+      "help": "选择论文对应的具体日期。"
+    },
+    {
+      "key": "publications.doi",
+      "sourcePath": "publications[*].doi",
+      "section": "publications",
+      "sectionLabel": "论文发表",
+      "repeatable": true,
+      "label": "DOI号",
+      "type": "text",
+      "help": "填写 DOI 标识，例如 10.xxxx/xxxxx。"
+    },
+    {
+      "key": "publications.journal_level",
+      "sourcePath": "publications[*].journal_level",
+      "section": "publications",
+      "sectionLabel": "论文发表",
+      "repeatable": true,
+      "label": "刊物等级",
+      "type": "text",
+      "help": "按招聘方认可目录填写期刊级别，不自行认定。"
+    },
+    {
+      "key": "publications.paper_url",
+      "sourcePath": "publications[*].paper_url",
+      "section": "publications",
+      "sectionLabel": "论文发表",
+      "repeatable": true,
+      "label": "论文链接",
+      "type": "url",
+      "help": "填写论文链接的完整链接。"
+    },
+    {
+      "key": "publications.description",
+      "sourcePath": "publications[*].description",
+      "section": "publications",
+      "sectionLabel": "论文发表",
+      "repeatable": true,
+      "label": "论文摘要",
+      "type": "textarea",
+      "help": "概述背景、主要工作和结果，优先使用可核实的事实。"
+    },
+    {
+      "key": "training.name",
+      "sourcePath": "training[*].name",
+      "section": "training",
+      "sectionLabel": "培训经历",
+      "repeatable": true,
+      "label": "培训名称",
+      "type": "text",
+      "help": "填写该项的正式名称。"
+    },
+    {
+      "key": "training.organization",
+      "sourcePath": "training[*].organization",
+      "section": "training",
+      "sectionLabel": "培训经历",
+      "repeatable": true,
+      "label": "培训机构",
+      "type": "text",
+      "help": "填写组织或机构的官方名称。"
+    },
+    {
+      "key": "training.start_date",
+      "sourcePath": "training[*].start_date",
+      "section": "training",
+      "sectionLabel": "培训经历",
+      "repeatable": true,
+      "label": "开始时间",
+      "type": "month",
+      "help": "选择开始年月。"
+    },
+    {
+      "key": "training.end_date",
+      "sourcePath": "training[*].end_date",
+      "section": "training",
+      "sectionLabel": "培训经历",
+      "repeatable": true,
+      "label": "结束时间",
+      "type": "month",
+      "help": "选择结束年月；仍在进行时可按页面支持选择“至今”。"
+    },
+    {
+      "key": "training.date_range",
+      "sourcePath": "training[*].date_range",
+      "section": "training",
+      "sectionLabel": "培训经历",
+      "repeatable": true,
+      "label": "起止时间",
+      "type": "text",
+      "help": "根据开始和结束年月自动生成，也可手动填写。"
+    },
+    {
+      "key": "training.address",
+      "sourcePath": "training[*].address",
+      "section": "training",
+      "sectionLabel": "培训经历",
+      "repeatable": true,
+      "label": "培训地点",
+      "type": "text",
+      "help": "选择或填写实际所在地区。"
+    },
+    {
+      "key": "training.certificate",
+      "sourcePath": "training[*].certificate",
+      "section": "training",
+      "sectionLabel": "培训经历",
+      "repeatable": true,
+      "label": "获得证书",
+      "type": "text",
+      "help": "填写获得证书；没有或不适用时可留空。"
+    },
+    {
+      "key": "training.outcome",
+      "sourcePath": "training[*].outcome",
+      "section": "training",
+      "sectionLabel": "培训经历",
+      "repeatable": true,
+      "label": "培训收获",
+      "type": "textarea",
+      "help": "概述培训中实际获得的技能或成果。"
+    },
+    {
+      "key": "training.description",
+      "sourcePath": "training[*].description",
+      "section": "training",
+      "sectionLabel": "培训经历",
+      "repeatable": true,
+      "label": "培训内容",
+      "type": "textarea",
+      "help": "概述背景、主要工作和结果，优先使用可核实的事实。"
+    }
+  ]
+}

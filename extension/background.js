@@ -1,6 +1,6 @@
 import {loadState} from './lib/storage.js';
 import {flattenResume,localPlan,resolvePlan} from './lib/model.js';
-import {matchFields,chooseSemanticCandidate,requestJSON,endpoint} from './lib/ai.js';
+import {matchFieldsWithDiagnostics,chooseSemanticCandidate,requestJSON,endpoint} from './lib/ai.js';
 import {fillWithBrowserControl,stopBrowserControl} from './lib/browser-control.js';
 import {getAttachmentForUpload,listAttachments} from './lib/attachments.js';
 import {scanAttachmentTargets,applyStoredAttachment} from './lib/attachment-control.js';
@@ -118,7 +118,7 @@ chrome.runtime.onMessage.addListener((message,sender,respond)=>{
   }
   if(message.type==='MATCH'||message.type==='LOCAL_MATCH'){
    if(!Array.isArray(message.fields)||message.fields.length>250)throw new Error('字段数量应在 250 以内');
-   return {ok:true,items:message.type==='MATCH'?await matchFields(message.fields,resume,state.settings):localPlan(message.fields,resume)};
+   return message.type==='MATCH'?{ok:true,...await matchFieldsWithDiagnostics(message.fields,resume,state.settings)}:{ok:true,items:localPlan(message.fields,resume)};
   }
   throw new Error('不支持的请求');
  })().then(respond,e=>respond({ok:false,error:e.message}));return true;

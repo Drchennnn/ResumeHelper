@@ -194,6 +194,10 @@
       debugger_busy: "浏览器已由其他调试工具控制",
       unsafe_target: "无法确认操作目标属于当前字段",
       unsafe_action: "该操作超出当前字段的安全范围",
+      outside_control_bounds: "控件位置发生变化或被其他内容遮挡，已停止此次点击",
+      invalid_candidate: "下拉选项已失效或不可点击",
+      target_unstable: "页面控件仍在移动，请待页面稳定后重试",
+      date_navigation_timeout: "日期面板切换年月后没有及时更新",
       vision_unavailable: "配置的模型未能完成图片识别",
       control_step_limit: "已达到自动尝试次数上限",
       control_cancelled: "操作已停止",
@@ -267,6 +271,19 @@
     ui.facts.hidden = true;
   }
 
+  function matchingDiagnosis(result) {
+    const diagnosis = result.diagnostics;
+    if (!diagnosis) return '';
+    const reasons = {
+      invalid_mapping:'映射格式无效',unknown_field:'字段不存在',duplicate_field:'字段重复',
+      invalid_source_paths:'来源格式无效',unknown_source_path:'来源不存在',
+      validation_rejected:'记录、分区或选项校验未通过',local_field_conflict:'字段已由本地匹配',
+    };
+    const detail = Object.entries(reasons).filter(([code]) => Number.isInteger(diagnosis.rejectionReasons?.[code]) && diagnosis.rejectionReasons[code] > 0)
+      .map(([code,label]) => `${label} ${diagnosis.rejectionReasons[code]} 项`).join('；');
+    return `本地 ${diagnosis.localMatchedCount} 项；模型返回 ${diagnosis.rawMappingCount} 项，补充保留 ${diagnosis.acceptedSupplementalCount} 项，过滤 ${diagnosis.rejectedMappingCount} 项${diagnosis.responseStatus === 'missing_mappings' ? '（响应缺少 mappings 数组）' : ''}。${detail ? `过滤原因：${detail}。` : ''}`;
+  }
+
   async function scan(root, options = {}) {
     await refreshProfiles(true);
     const previousItems = state.items;
@@ -297,7 +314,7 @@
           const result = await message({ type: "MATCH", fields, resumeId: ui.resume.value });
           state.items = normalizedItems(result.items);
           renderItems();
-          setStatus(`AI 匹配 ${state.items.length} / ${fields.length} 项。请核对每项内容及所属经历后确认填写。`);
+          setStatus(`AI 匹配 ${state.items.length} / ${fields.length} 项。${matchingDiagnosis(result)}请核对每项内容及所属经历后确认填写。`);
         } catch (error) {
           setStatus(`AI 匹配未完成：${error.message}。已保留 ${state.items.length} 项本地匹配，可检查后填写或重试 AI。`, "error");
         }
@@ -619,7 +636,7 @@
     const result = await message({ type: "MATCH", fields: state.fields, resumeId: ui.resume.value });
     state.items = normalizedItems(result.items);
     renderItems();
-    setStatus(`AI 匹配 ${state.items.length} 项。请逐项检查后确认填写。`);
+    setStatus(`AI 匹配 ${state.items.length} 项。${matchingDiagnosis(result)}请逐项检查后确认填写。`);
     });
   };
   ui.confirm.onclick = (event) => {

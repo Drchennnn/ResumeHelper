@@ -82,7 +82,8 @@
   }
 
   function fieldContainer(element) {
-    return globalThis.__personalResumeSiteAdapters?.describe(element)?.container || element?.closest?.(FIELD_CONTAINER_SELECTOR) || null;
+    return globalThis.__personalResumeSiteAdapters?.describe(element)?.container ||
+      element?.closest?.(".ant-form-item,.t-form__item") || element?.closest?.(FIELD_CONTAINER_SELECTOR) || null;
   }
 
   function isVisible(element) {
@@ -140,13 +141,25 @@
   }
 
   function pickerControlRoot(element) {
-    return element?.closest?.([
-      ".ant-select", ".ant-cascader", ".ant-picker", ".semi-select", ".semi-cascader",
+    // Broad class fragments can match ant-cascader-input itself, excluding its
+    // sibling overlay label from the activation boundary. Prefer real wrappers.
+    const known = element?.closest?.([
+      ".ant-select", ".ant-cascader", ".ant-cascader-picker", ".ant-picker", ".ant-calendar-picker", ".rocket-select",
+      ".t-select", ".t-date-picker", ".t-date-range-picker", "[class*='sd-Select-container-']",
+      "[class*='sd-Dropdown-container-'] > label[class*='sd-Input-container-'].day_info",
+      ".semi-select", ".semi-cascader",
       ".ud__select", ".ud__cascader", ".el-select", ".el-cascader",
+    ].join(","));
+    if (known) return known;
+    const selector = [
       "[class*='selectWrapper']", "[class*='SelectWrapper']", "[class*='select-wrapper']",
       "[class*='cascader']", "[class*='Cascader']", "[class*='datePicker']",
       "[class*='DatePicker']", "[class*='date-picker']", "[class*='dateRangePicker']",
-    ].join(",")) || null;
+    ].join(",");
+    const fallback = element?.closest?.(selector);
+    return fallback === element && /^(INPUT|TEXTAREA|SELECT)$/i.test(element?.tagName || "")
+      ? element.parentElement?.closest?.(selector) || null
+      : fallback || null;
   }
 
   function isSensitiveConsentCheckbox(element) {
@@ -155,7 +168,14 @@
       element.getAttribute("name"),
       element.getAttribute("id"),
     ].join(" ");
-    return /((同意|接受|阅读).{0,12}(条款|隐私|声明|协议|授权)|(条款|隐私|声明|协议).{0,12}(同意|接受|授权)|用户协议|隐私政策)/i.test(context);
+    const consent = /((同意|接受|阅读).{0,12}(条款|隐私|声明|协议|授权)|(条款|隐私|声明|协议).{0,12}(同意|接受|授权)|用户协议|隐私政策)/i;
+    if (consent.test(context)) return true;
+    for (let parent = element.parentElement, depth = 0; parent && depth < 3; parent = parent.parentElement, depth++) {
+      const text = cleanText(parent.textContent);
+      if (text.length > 400 || parent.querySelectorAll?.('input,textarea,select').length > 1) break;
+      if (consent.test(text)) return true;
+    }
+    return false;
   }
 
   function rootsWithOpenShadows(root) {
@@ -203,7 +223,7 @@
     const visualLabel = container?.querySelector?.([
       "label", ".semi-form-field-label", "[class*='filedName']", "[class*='FiledName']",
       "[class*='fieldName']", "[class*='FieldName']", "[class*='field-name']",
-      "[class*='form-item-label']", "[class*='FormItem_label']", "[data-formily-label]",
+      "[class*='form-item-label']", "[class*='FormItem_label']", "[data-formily-label]", ".t-form__label",
     ].join(","));
     const visualText = labelTextWithoutControls(visualLabel);
     if (inputType === "radio" && visualText) {
@@ -232,7 +252,7 @@
       const containerLabel = cleanText(fieldRoot?.getAttribute?.("data-form-field-i18n-name"));
       if (containerLabel) return disambiguateGroupedLabel(element, containerLabel);
       const text = labelTextWithoutControls(fieldRoot?.querySelector?.(
-        "label,.semi-form-field-label,[class*='filedName'],[class*='FiledName'],[class*='fieldName'],[class*='FieldName'],[class*='field-name'],[class*='form-item-label'],[class*='FormItem_label'],[data-formily-label]",
+        "label,.semi-form-field-label,[class*='filedName'],[class*='FiledName'],[class*='fieldName'],[class*='FieldName'],[class*='field-name'],[class*='form-item-label'],[class*='FormItem_label'],[data-formily-label],.t-form__label",
       ));
       if (text) return disambiguateGroupedLabel(element, text);
     }
@@ -246,6 +266,10 @@
   }
 
   function disambiguateGroupedLabel(element, label) {
+    const component = splitDateComponent(element);
+    if (component) return `${label}（${component.endpoint === 'start' ? '开始' : component.endpoint === 'end' ? '结束' : ''}${component.part === 'year' ? '年' : '月'}）`;
+    const endpoint = tdesignDateEndpoint(element);
+    if (endpoint) return `${label}（${endpoint === 'start' ? '开始' : '结束'}）`;
     const range = element.closest?.(
       ".throne-biz-date-range-picker-wrapper,[class*='date-range-picker'],[class*='DateRangePicker'],[class*='dateRangePicker']",
     );
@@ -301,7 +325,7 @@
     }
     const title = container.querySelector?.([
       "legend", "[class*='filedName']", "[class*='FiledName']", "[class*='fieldName']",
-      "[class*='FieldName']", "[class*='form-item-label']", "[class*='FormItem_label']",
+      "[class*='FieldName']", "[class*='form-item-label']", "[class*='FormItem_label']", ".t-form__label",
     ].join(","));
     return labelTextWithoutControls(title);
   }
@@ -354,6 +378,7 @@
     if (isSupportedRichEditorTarget(element)) return "richtext";
     if (tag === "textarea") return "textarea";
     if (element.isContentEditable) return "contenteditable";
+    if (splitDateComponent(element)) return "combobox";
     if (isDatePicker(element) && (
       isCustomPicker(element) || element.closest?.(".throne-biz-date-range-picker-wrapper,[class*='date-range-picker'],[class*='DateRangePicker'],[class*='dateRangePicker']")
     )) return "date-picker";
@@ -394,9 +419,7 @@
   }
 
   function selectedPickerValues(element) {
-    const root = element.closest?.(
-      ".ud__select,.semi-select,.ant-select,.ant-cascader-picker,.semi-cascader,[class*='select-wrapper'],[class*='SelectWrapper'],[class*='cascader']",
-    ) || element;
+    const root = pickerControlRoot(element) || element;
     const values = Array.from(root.querySelectorAll?.(
       "[aria-selected='true'],[data-selected='true'],.ud__select__selector__selectItem,.semi-select-selection-text,.ant-select-selection-item,.ant-select-selection-selected-value,.ant-cascader-picker-label,[class*='selected-value']",
     ) || []).map((node) => cleanText(node.textContent)).filter(Boolean);
@@ -444,7 +467,8 @@
       const controls = Array.from(record.querySelectorAll?.("input,textarea,select,[role='combobox']") || []);
       const anchor = controls.find((candidate) => {
         const label = getLabel(candidate);
-        return /(学校|院校|公司|单位|组织|项目名称|school|university|company|project)/i.test(label) &&
+        const campusActivity = /校园经历|学生工作/.test(getSection(candidate)) && /活动名称/.test(label);
+        return (campusActivity || /(学校|院校|公司|单位|组织|项目名称|school|university|company|project)/i.test(label)) &&
           !/(姓名|手机|电话|邮箱|证件|地址|name|phone|email|identity)/i.test(label) &&
           cleanText(currentValue(candidate, fieldType(candidate)));
       });
@@ -507,6 +531,8 @@
     if (rect) field.rect = rect;
     const fieldKey = trustedFieldKey(element);
     if (fieldKey) field.fieldKey = fieldKey;
+    const component = splitDateComponent(element);
+    if (component) field.datePart = component.part;
     if (String(element.tagName || "").toLowerCase() === "select") {
       field.options = Array.from(element.options || []).map((option) => ({
         value: String(option.value),
@@ -534,6 +560,11 @@
   }
 
   function trustedFieldKey(element) {
+    const component = splitDateComponent(element);
+    if (component?.endpoint) return `${component.endpoint}_date`;
+    if (component && globalThis.__personalResumeSiteAdapters?.describe(element)?.label === '获奖时间') return 'date';
+    const endpoint = tdesignDateEndpoint(element);
+    if (endpoint) return `${endpoint}_date`;
     const range = element.closest?.(
       ".throne-biz-date-range-picker-wrapper,[class*='date-range-picker'],[class*='DateRangePicker'],[class*='dateRangePicker']",
     );
@@ -556,6 +587,23 @@
       "preferred_city", "target_position", "self_introduction",
     ]);
     return allowed.has(candidate) ? candidate : undefined;
+  }
+
+  function splitDateComponent(element) {
+    const range = element?.closest?.('.month-range-select');
+    if (!range) return null;
+    const inputs = Array.from(range.querySelectorAll?.('input') || []).filter(input => !['checkbox', 'radio', 'hidden'].includes(input.type));
+    const placeholders = inputs.map(input => cleanText(input.getAttribute?.('placeholder')));
+    if (!([2, 4].includes(inputs.length) && placeholders.every((value, index) => value === (index % 2 ? '月' : '年')))) return null;
+    const index = inputs.indexOf(element);
+    if (index < 0) return null;
+    return { part: index % 2 ? 'month' : 'year', endpoint: inputs.length === 4 ? (index < 2 ? 'start' : 'end') : undefined };
+  }
+
+  function tdesignDateEndpoint(element) {
+    if (!element?.closest?.('.t-date-picker')) return undefined;
+    const placeholder = cleanText(element.getAttribute?.('placeholder'));
+    return placeholder === '请选择开始时间' ? 'start' : placeholder === '请选择结束时间' ? 'end' : undefined;
   }
 
   function scanPage(scope = document) {
@@ -621,7 +669,7 @@
     }
     const hasOwnedPopup = roots.length > 0;
     const inline = element.closest?.(
-      ".ud__select,.semi-select,.ant-select,.ant-cascader-picker,.semi-cascader,.el-select,[class*='select-wrapper'],[class*='SelectWrapper'],[class*='cascader']",
+      ".ud__select,.semi-select,.ant-select,.rocket-select,.t-select,[class*='sd-Dropdown-container-'],.ant-cascader-picker,.semi-cascader,.el-select,[class*='select-wrapper'],[class*='SelectWrapper'],[class*='cascader']",
     );
     if (inline) roots.push(inline);
     const isActiveOrOpen = document.activeElement === element ||
@@ -631,6 +679,7 @@
         "[role='listbox']", "[role='tree']", ".ud__select__list", ".semi-select-option-list",
         "[role='dialog']", "[role='grid']", ".ant-select-dropdown", ".ant-cascader-menus",
         ".ant-picker-dropdown", ".ant-calendar-picker-container", ".ant-calendar", ".semi-datepicker", ".ud__picker", ".el-select-dropdown",
+        ".rocket-select-dropdown", ".t-popup__content", "[class*='sd-Select-menu-']",
         ".el-picker-panel", "[class*='date-picker-panel']", "[class*='DatePickerPanel']",
       ].join(",");
       const visiblePopups = [...new Set(Array.from(document.querySelectorAll?.(popupSelector) || []).filter(isVisible))];
@@ -653,6 +702,7 @@
       ".semi-cascader-option",
       ".ud__select__list__item",
       ".ant-select-item-option",
+      ".ant-select-dropdown-menu-item", ".rocket-select-item-option", ".t-select-option", "[class*='sd-Menu-content-item-']",
       ".ant-cascader-menu-item",
       ".ant-cascader-menu-item[role='menuitem']",
       ".el-select-dropdown__item",
@@ -748,7 +798,7 @@
   }
 
   function exactCascaderOptions(element, requested) {
-    const normalize = /(地址|地区|城市|省市|居住|户籍)/i.test(getLabel(element))
+    const normalize = /(地址|地区|城市|省市|居住|户籍|籍贯)/i.test(getLabel(element))
       ? normalizedRegionSegment
       : normalizedCascaderSegment;
     const expected = normalize(requested);
@@ -793,9 +843,9 @@
   }
 
   function yearMonth(value) {
-    const match = cleanText(value).match(/(19|20)\d{2}\D{0,3}(0?[1-9]|1[0-2])/);
+    const match = cleanText(value).match(/(?:^|\D)((?:19|20)\d{2})\D{0,3}(1[0-2]|0?[1-9])(?=\D|$)/);
     if (!match) return "";
-    const year = match[0].match(/(19|20)\d{2}/)?.[0] || "";
+    const year = match[1];
     return year && match[2] ? `${year}-${String(match[2]).padStart(2, "0")}` : "";
   }
 
@@ -850,6 +900,8 @@
   async function applyAntDatePicker(element, requested, operationId) {
     const panels = antDatePanelRoots(element);
     if (!panels.length) return null;
+    const monthPanel = panels.flatMap(root => root.matches?.('.ant-calendar-month-panel') ? [root] : Array.from(root.querySelectorAll?.('.ant-calendar-month-panel') || [])).filter(isVisible);
+    if (monthPanel.length === 1 && yearMonth(requested)) return applyAntMonthPanel(element, requested, monthPanel[0], operationId);
     const explicitOption = findExactPickerOption(element, requested);
     if (isPresentDate(requested)) {
       if (!explicitOption) return { status: "skipped", reason: "date_present_unavailable" };
@@ -860,7 +912,12 @@
     }
     const target = exactDate(requested);
     if (!target) return null;
-    const cell = findExactAntDateCell(element, requested);
+    let cell = findExactAntDateCell(element, requested);
+    if (!cell) {
+      const navigation = await navigateAntDate(element, target, operationId);
+      if (navigation) return navigation;
+      cell = findExactAntDateCell(element, requested);
+    }
     if (!cell) return null;
     dispatchPointerClick(cell);
     const readback = await waitFor(
@@ -872,6 +929,73 @@
     return readback.value
       ? { status: "applied" }
       : { status: "failed", reason: "value_mismatch" };
+  }
+
+  async function navigateAntDate(element, target, operationId) {
+    const [year, month] = target.split("-").map(Number);
+    const readPanel = () => {
+      const panels = antDatePanelRoots(element);
+      if (panels.length !== 1) return null;
+      const panel = panels[0];
+      const currentYear = Number(cleanText(panel.querySelector?.('.ant-calendar-year-select')?.textContent).match(/(?:19|20)\d{2}/)?.[0]);
+      const currentMonth = Number(cleanText(panel.querySelector?.('.ant-calendar-month-select')?.textContent).match(/^(\d{1,2})月?$/)?.[1]);
+      return currentYear && currentMonth >= 1 && currentMonth <= 12 ? { panel, year: currentYear, month: currentMonth } : null;
+    };
+    let current = readPanel();
+    if (!current) return null;
+    if (Math.abs(current.year - year) > 80) return { status: 'skipped', reason: 'unsupported_custom_date_panel' };
+    // Only the associated old Ant day calendar exposes these exact navigation
+    // controls. Never infer a day from its number or navigate unrelated popups.
+    for (let step = 0; step < 92; step++) {
+      if (operationId !== activeOperationId) return { status: 'skipped', reason: 'cancelled' };
+      if (current.year === year && current.month === month) return null;
+      const unit = current.year !== year ? 'year' : 'month';
+      const direction = (unit === 'year' ? current.year > year : current.month > month) ? 'prev' : 'next';
+      const button = current.panel.querySelector?.(`.ant-calendar-${direction}-${unit}-btn`);
+      if (!button || !isVisible(button) || isDisabledOption(button)) return { status: 'skipped', reason: 'unsupported_custom_date_panel' };
+      const previous = `${current.year}-${current.month}`;
+      dispatchPointerClick(button);
+      const changed = await waitFor(() => {
+        const live = readPanel();
+        return live && `${live.year}-${live.month}` !== previous ? live : null;
+      }, operationId, 700);
+      if (changed.cancelled) return { status: 'skipped', reason: 'cancelled' };
+      if (!changed.value) return { status: 'failed', reason: 'date_navigation_timeout' };
+      current = changed.value;
+    }
+    return { status: 'skipped', reason: 'unsupported_custom_date_panel' };
+  }
+
+  async function applyAntMonthPanel(element, requested, panel, operationId) {
+    const target = yearMonth(requested), year = Number(target.slice(0, 4)), month = Number(target.slice(5));
+    const currentYear = () => Number(cleanText(panel.querySelector?.('.ant-calendar-month-panel-year-select')?.textContent).match(/(?:19|20)\d{2}/)?.[0]);
+    let current = currentYear();
+    if (!current || Math.abs(current - year) > 80) return { status: 'skipped', reason: 'unsupported_custom_date_panel' };
+    for (let step = 0; current !== year && step < 80; step++) {
+      const button = panel.querySelector?.(current > year ? '.ant-calendar-month-panel-prev-year-btn' : '.ant-calendar-month-panel-next-year-btn');
+      if (!button || !isVisible(button) || isDisabledOption(button)) return { status: 'skipped', reason: 'unsupported_custom_date_panel' };
+      if (operationId !== activeOperationId) return { status: 'skipped', reason: 'cancelled' };
+      const previous = current;
+      dispatchPointerClick(button);
+      const changed = await waitFor(() => {
+        // React can replace the panel during year navigation.
+        const live = antDatePanelRoots(element).flatMap(root => Array.from(root.querySelectorAll?.('.ant-calendar-month-panel') || [])).filter(isVisible);
+        if (live.length === 1) panel = live[0];
+        return currentYear() && currentYear() !== previous ? currentYear() : 0;
+      }, operationId, 500);
+      if (!changed.value) return { status: changed.cancelled ? 'skipped' : 'failed', reason: changed.cancelled ? 'cancelled' : 'date_navigation_timeout' };
+      current = changed.value;
+    }
+    if (current !== year) return { status: 'skipped', reason: 'unsupported_custom_date_panel' };
+    const months = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+    const cells = Array.from(panel.querySelectorAll?.('.ant-calendar-month-panel-cell') || []).filter(cell => {
+      const text = cleanText(cell.getAttribute?.('title') || cell.textContent);
+      return text === months[month - 1] || new RegExp(`^0?${month}月$`).test(text);
+    });
+    if (cells.length !== 1 || !isVisible(cells[0]) || isDisabledOption(cells[0])) return { status: 'skipped', reason: 'option_disabled' };
+    dispatchPointerClick(cells[0].querySelector?.('.ant-calendar-month-panel-month') || cells[0]);
+    const readback = await waitFor(() => yearMonth(currentValue(element, fieldType(element))) === target, operationId, 700);
+    return readback.cancelled ? { status: 'skipped', reason: 'cancelled' } : readback.value ? { status: 'applied' } : { status: 'failed', reason: 'value_mismatch' };
   }
 
   function findVisible(root, selector) {
@@ -973,7 +1097,7 @@
         if (!advanced.value) return closeWith({ status: "failed", reason: `cascader_level_timeout:${index + 1}` });
       }
     }
-    const normalize = /(地址|地区|城市|省市|居住|户籍)/i.test(getLabel(element))
+    const normalize = /(地址|地区|城市|省市|居住|户籍|籍贯)/i.test(getLabel(element))
       ? normalizedRegionSegment
       : normalizedCascaderSegment;
     const finalSegment = normalize(segments.at(-1));
@@ -995,7 +1119,7 @@
   async function requestSemanticCandidate(element, applyContext, operationId) {
     // One observed menu and one scalar fact only; date precision and multi-choice
     // decomposition require their dedicated validators.
-    if (isMultiPicker(element) || fieldType(element) === "date-picker") return null;
+    if (isMultiPicker(element) || fieldType(element) === "date-picker" || splitDateComponent(element)) return null;
     if (applyContext?.options?.semanticCandidates !== true || !applyContext?.sourcePath ||
       typeof chrome.runtime?.sendMessage !== "function") return null;
     const visible = visibleControlCandidates(element)
@@ -1439,19 +1563,35 @@
     ].map(cleanText).join(" "));
   }
 
-  function controlTarget(fieldId, options = {}) {
+  async function controlTarget(fieldId, options = {}) {
     const operationId = activeOperationId;
     const resolved = resolveField(fieldId);
     if (!resolved.element) return { ok: false, fieldId, blocked: true, reason: resolved.reason, operationId };
-    const element = resolved.element;
-    const type = fieldType(element);
-    const nonempty = hasExistingValue(element, type);
-    const blocked = isDangerousControl(element) || (!options.overwrite && nonempty);
-    const root = targetRoot(element);
+    let element = resolved.element;
+    let type = fieldType(element);
+    let nonempty = hasExistingValue(element, type);
+    let blocked = isDangerousControl(element) || (!options.overwrite && nonempty);
+    let root = targetRoot(element);
     if (!blocked) {
       globalThis.__personalResumeFloatingPanel?.suspend?.();
-      root.scrollIntoView?.({ block: "center", inline: "nearest", behavior: "auto" });
+      root.scrollIntoView?.({ block: "center", inline: "nearest", behavior: "instant" });
       element.focus?.({ preventScroll: true });
+      let previous = elementRect(root), stable = 0;
+      for (let sample = 0; sample < 15 && stable < 2; sample++) {
+        await delay(40);
+        if (operationId !== activeOperationId) return { ok: false, fieldId, blocked: true, reason: 'cancelled', operationId };
+        const live = resolveField(fieldId);
+        if (!live.element) return { ok: false, fieldId, blocked: true, reason: live.reason, operationId };
+        element = live.element;
+        root = targetRoot(element);
+        const rect = elementRect(root);
+        stable = rect && previous && ['x','y','width','height'].every(key => Math.abs(rect[key] - previous[key]) < 1) ? stable + 1 : 0;
+        previous = rect;
+      }
+      if (stable < 2) return { ok: false, fieldId, blocked: true, reason: 'target_unstable', operationId };
+      type = fieldType(element);
+      nonempty = hasExistingValue(element, type);
+      blocked = isDangerousControl(element) || (!options.overwrite && nonempty);
     }
     const description = describeField(element);
     return {
@@ -1586,6 +1726,8 @@
 
   async function requestControlFill(item, overwrite, options, operationId) {
     if (!item?.sourcePath || typeof chrome.runtime?.sendMessage !== "function") return null;
+    // Browser fallback resolves the whole source fact; it cannot yet project dates.
+    if (splitDateComponent(resolveField(item.fieldId).element)) return null;
     if (operationId !== activeOperationId) return { status: "skipped", reason: "cancelled" };
     try {
       const response = await chrome.runtime.sendMessage({
@@ -1687,8 +1829,10 @@
       return false;
     }
     if (message.type === "CONTROL_TARGET") {
-      sendResponse(controlTarget(message.fieldId, { overwrite: message.overwrite === true }));
-      return false;
+      controlTarget(message.fieldId, { overwrite: message.overwrite === true })
+        .then(sendResponse)
+        .catch(() => sendResponse({ ok: false, blocked: true, reason: 'unavailable_field' }));
+      return true;
     }
     if (message.type === "CONTROL_OPTIONS") {
       sendResponse(controlOptions(message.fieldId));

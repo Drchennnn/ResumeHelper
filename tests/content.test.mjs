@@ -236,6 +236,62 @@ function createHarness({ runtimeSend } = {}) {
   return { context, document, listeners, send };
 }
 
+test('SCAN includes SD, TDesign, Rocket and Ant calendar readonly pickers but excludes ordinary readonly text', () => {
+  const { document, send } = createHarness();
+  const roots = ['sd-Select-container-demo', 't-select', 'rocket-select', 'ant-calendar-picker'];
+  for (const className of roots) {
+    const input = new FakeElement('input', { readOnly: true, 'aria-label': '学历' });
+    const originalClosest = input.closest.bind(input);
+    input.closest = selector => selector.includes(className.replace('-demo', '-')) ? new FakeContainer('div') : originalClosest(selector);
+    document.children.push(input);
+  }
+  document.children.push(new FakeElement('input', { readOnly: true, 'aria-label': '锁定文本' }));
+  const ordinaryDate = new FakeElement('input', { readOnly: true, 'aria-label': '展示日期' });
+  ordinaryDate.closest = selector => selector.split(',').includes('.day_info') ? new FakeContainer('div') : null;
+  document.children.push(ordinaryDate);
+  assert.equal(send({ type: 'SCAN' }).fields.length, 4);
+});
+
+test('SCAN assigns four SD date components to the correct endpoint without treating them as full date pickers', () => {
+  const { document, send } = createHarness();
+  const row = new FakeContainer('div');
+  const inputs = ['年', '月', '年', '月'].map(placeholder => new FakeElement('input', { placeholder, readOnly: true, 'aria-label': '就读时间' }));
+  row.querySelectorAll = selector => selector === 'input' ? [...inputs, new FakeElement('input', { type: 'checkbox' })] : [];
+  for (const input of inputs) {
+    const originalClosest = input.closest.bind(input);
+    input.closest = selector => selector.includes('.month-range-select') ? row : selector.includes('sd-Select-container-') ? new FakeContainer('label') : originalClosest(selector);
+  }
+  document.children.push(...inputs);
+  const fields = send({ type: 'SCAN' }).fields;
+  assert.deepEqual(plain(fields.map(field => [field.label, field.type, field.fieldKey, field.datePart])), [
+    ['就读时间（开始年）', 'combobox', 'start_date', 'year'],
+    ['就读时间（开始月）', 'combobox', 'start_date', 'month'],
+    ['就读时间（结束年）', 'combobox', 'end_date', 'year'],
+    ['就读时间（结束月）', 'combobox', 'end_date', 'month'],
+  ]);
+});
+
+test('field containers prefer the full Ant row over form-item-children', () => {
+  const { document, send } = createHarness();
+  const outer = new FakeContainer('div');
+  outer.querySelector = () => label('毕业学校专业');
+  const inner = new FakeContainer('span');
+  const input = new FakeElement('input', { id: 'speciality' });
+  input.closest = selector => selector.includes('.ant-form-item,') ? outer : selector.includes("[class*='form-item']") ? inner : null;
+  document.children.push(input);
+  assert.equal(send({ type: 'SCAN' }).fields[0].label, '毕业学校专业');
+});
+
+test('SCAN excludes a consent checkbox with its statement in the adjacent wrapper', () => {
+  const { document, send } = createHarness();
+  const statement = new FakeContainer('div', { textContent: '我已阅读并同意《隐私政策》，承诺所填简历真实可信' });
+  const wrapper = new FakeContainer('div', { parent: statement });
+  const checkbox = new FakeElement('input', { type: 'checkbox', parent: wrapper });
+  statement.children.push(checkbox);
+  document.children.push(checkbox);
+  assert.equal(send({ type: 'SCAN' }).fields.length, 0);
+});
+
 test("SCAN returns labelled visible fields, options, sections, and stable IDs", () => {
   const { document, send } = createHarness();
   const section = new FakeContainer("fieldset", { "data-section": "教育经历" });
@@ -637,10 +693,10 @@ test('inline custom control can use its single visible portal when no aria owner
  assert.equal(combo.value,'硕士');
 });
 
-test('tree cascader selects an exact province city district path with explicit suffix aliases',async()=>{
+for (const regionLabel of ['居住地址','籍贯']) test(`tree cascader normalizes province city district suffixes for ${regionLabel}`,async()=>{
  const {document,send}=createHarness();
  const popup=new FakeContainer('div',{role:'tree'});
- const combo=new FakeElement('input',{role:'combobox','aria-haspopup':'tree',readonly:'',readOnly:true,'aria-label':'居住地址'});
+ const combo=new FakeElement('input',{role:'combobox','aria-haspopup':'tree',readonly:'',readOnly:true,'aria-label':regionLabel});
  const option=text=>new FakeElement('div',{role:'option',textContent:text});
  const province=option('广东'),city=option('深圳'),district=option('南山');
  province.onclick=()=>{popup.children=[city];};
@@ -669,7 +725,7 @@ test('repeated records get their index from the enclosing collection instead of 
  assert.equal(field.fieldKey,'school');assert.equal(field.groupIndex,1);assert.equal(field.groupCount,2);
 });
 
-test('UD month range picker navigates by year, clicks the requested month, and reads back',async()=>{
+test('UD month range picker navigates by year, selects a two-digit month, and reads back',async()=>{
  const {document,send}=createHarness();
  const start=new FakeElement('input',{'aria-label':'入学时间'});
  const end=new FakeElement('input',{'aria-label':'毕业时间'});
@@ -695,7 +751,7 @@ test('UD month range picker navigates by year, clicks the requested month, and r
  right.onclick=()=>{displayedYear+=1;renderHeader();};
  controls.children.push(left,headerContent,right);
  const months=Array.from({length:12},(_,index)=>new FakeElement('div',{textContent:`${String(index+1).padStart(2,'0')}月`}));
- months[8].onclick=()=>{start.value='2024-09';};
+ months[10].onclick=()=>{start.value='2024-11';};
  const originalQuery=document.querySelectorAll.bind(document);
  document.querySelectorAll=selector=>{
   if(selector==='.ud__picker-panel-header-btn')return[header];
@@ -707,11 +763,11 @@ test('UD month range picker navigates by year, clicks the requested month, and r
  assert.deepEqual(plain(fields.map(field=>[field.label,field.type])),[
   ['入学时间（开始）','date-picker'],['毕业时间（结束）','date-picker'],
  ]);
- const result=await send({type:'APPLY',items:[{fieldId:fields[0].id,value:'2024-09'}]});
+ const result=await send({type:'APPLY',items:[{fieldId:fields[0].id,value:'2024-11'}]});
  assert.equal(result.results[0].status,'applied',JSON.stringify(result));
- assert.equal(start.value,'2024-09');
+ assert.equal(start.value,'2024-11');
  assert.equal(left.events.filter(type=>type==='click').length,2);
- assert.ok(months[8].events.includes('click'));
+ assert.ok(months[10].events.includes('click'));
 });
 
 test('JD-style CSS modules expose semantic label, section, record context and help text',()=>{
@@ -814,6 +870,32 @@ test('occupied records without an identity anchor are not treated as blank recor
  const fields=send({type:'SCAN'}).fields;
  assert.equal(fields[0].recordLabel,'未识别的已有记录');
  assert.equal(fields[1].recordLabel,undefined,'a genuinely empty record remains assignable');
+});
+
+test('JD campus activity names identify populated records without treating old projects as blank',()=>{
+ const {document,send}=createHarness();
+ const section=new FakeContainer('section',{className:'gridContainer___campus'});
+ section.querySelector=selector=>selector.includes('title')?{textContent:'校园经历'}:null;
+ const collection=new FakeContainer('div');
+ const parent={closest:()=>collection};
+ const records=['示例宣传部','示例技术项目'].map(name=>{
+  const record=new FakeContainer('div',{className:'formGroupItem___campus'});
+  record.parentElement=parent;
+  record.querySelector=()=>null;
+  const activity=new FakeElement('input',{'aria-label':'活动名称',value:name});
+  const role=new FakeElement('input',{'aria-label':'担任职务'});
+  record.querySelectorAll=selector=>selector.includes('input')?[activity,role]:[];
+  for(const control of [activity,role]){
+   const original=control.closest.bind(control);
+   control.closest=selector=>selector.includes('formGroupItem')?record:selector.includes('gridContainer')?section:original(selector);
+  }
+  document.children.push(role);
+  return record;
+ });
+ collection.querySelectorAll=selector=>selector.includes('formGroupItem')?records:[];
+ assert.deepEqual(plain(send({type:'SCAN'}).fields.map(f=>[f.section,f.recordLabel,f.groupIndex])),[
+  ['校园经历','示例宣传部',0],['校园经历','示例技术项目',1],
+ ]);
 });
 
 test('JD program and campus containers keep their own sections',()=>{
@@ -1155,7 +1237,7 @@ test('APPLY strictly relocates a rerendered field by label, section and group an
  assert.equal(oldField.value,'');
 });
 
-test('CONTROL bridge returns bounded targets and candidates, guards coordinates and verifies readback',()=>{
+test('CONTROL bridge returns bounded targets and candidates, guards coordinates and verifies readback',async()=>{
  const {document,send}=createHarness();
  const menu=new FakeContainer('div',{id:'degree-menu',rect:{x:10,y:60,width:180,height:120}});menu.id='degree-menu';
  const option=new FakeElement('div',{role:'option',textContent:'硕士',rect:{x:20,y:70,width:140,height:30}});
@@ -1166,7 +1248,7 @@ test('CONTROL bridge returns bounded targets and candidates, guards coordinates 
  });
  document.children.push(combo,menu);
  const field=send({type:'SCAN'}).fields[0];
- const target=send({type:'CONTROL_TARGET',fieldId:field.id});
+ const target=await send({type:'CONTROL_TARGET',fieldId:field.id});
  assert.equal(target.ok,true);assert.equal(target.nonempty,false);
  assert.deepEqual(plain(target.rect),{x:10,y:20,width:180,height:32});
  const candidates=send({type:'CONTROL_OPTIONS',fieldId:field.id});
@@ -1179,7 +1261,7 @@ test('CONTROL bridge returns bounded targets and candidates, guards coordinates 
  assert.equal(send({type:'CONTROL_VERIFY',fieldId:field.id,value:'硕士'}).verified,true);
 });
 
-test('CONTROL date candidates stay inside their bound picker and dangerous actions remain blocked',()=>{
+test('CONTROL date candidates stay inside their bound picker and dangerous actions remain blocked',async()=>{
  const {document,send}=createHarness();
  const panel=new FakeContainer('div',{id:'month-panel',role:'grid',rect:{x:20,y:60,width:260,height:220}});panel.id='month-panel';
  const previous=new FakeElement('button',{'aria-label':'上一年',rect:{x:30,y:70,width:30,height:30}});
@@ -1202,20 +1284,94 @@ test('CONTROL date candidates stay inside their bound picker and dangerous actio
  const dangerous=new FakeElement('input',{'aria-label':'保存',rect:{x:400,y:20,width:120,height:32}});
  document.children=[dangerous];
  const dangerousField=send({type:'SCAN'}).fields[0];
- const target=send({type:'CONTROL_TARGET',fieldId:dangerousField.id});
+ const target=await send({type:'CONTROL_TARGET',fieldId:dangerousField.id});
  assert.equal(target.blocked,true);assert.equal(target.reason,'unsafe_control');
 });
 
-test('control target suspends the panel and cancellation restores it',()=>{
+test('control target suspends the panel and cancellation restores it',async()=>{
  const {context,document,send}=createHarness();
  let suspended=0,resumed=0;
  context.__personalResumeFloatingPanel={suspend(){suspended+=1;},resume(){resumed+=1;}};
  const field=new FakeElement('input',{'aria-label':'专业名称'});document.children.push(field);
  const id=send({type:'SCAN'}).fields[0].id;
- assert.equal(send({type:'CONTROL_TARGET',fieldId:id}).ok,true);
+ assert.equal((await send({type:'CONTROL_TARGET',fieldId:id})).ok,true);
  assert.equal(suspended,1);
  send({type:'CANCEL'});
  assert.equal(resumed,1);
+});
+
+test('Ant cascader activation includes its overlay label but excludes neighboring controls',async()=>{
+ const {document,send}=createHarness();
+ const wrapper=new FakeContainer('span',{className:'ant-cascader-picker',rect:{x:10,y:20,width:200,height:32}});
+ const combo=new FakeElement('input',{'aria-label':'籍贯',readOnly:true,className:'ant-input ant-cascader-input',parent:wrapper});
+ const overlay=new FakeElement('span',{className:'ant-cascader-picker-label',parent:wrapper});
+ wrapper.children=[combo,overlay];wrapper.contains=node=>wrapper.children.includes(node);
+ const original=combo.closest.bind(combo);
+ combo.closest=selector=>selector.includes("[class*='cascader']")?combo:selector.includes('.ant-cascader-picker')?wrapper:original(selector);
+ document.children.push(combo);document.elementFromPoint=()=>overlay;
+ const field=send({type:'SCAN'}).fields[0];
+ const target=await send({type:'CONTROL_TARGET',fieldId:field.id});
+ assert.deepEqual(plain(target.rect),wrapper.rect);
+ assert.equal(send({type:'CONTROL_GUARD',fieldId:field.id,x:110,y:36}).allowed,true);
+ document.elementFromPoint=()=>new FakeElement('button',{textContent:'保存'});
+ assert.equal(send({type:'CONTROL_GUARD',fieldId:field.id,x:110,y:36}).allowed,false);
+ overlay.textContent='广东 / 深圳';
+ wrapper.querySelectorAll=selector=>selector.includes("[aria-selected='true']")?[overlay]:[];
+ assert.equal(send({type:'CONTROL_VERIFY',fieldId:field.id,value:'广东 / 深圳'}).verified,true,'selected label must be read from the real wrapper');
+});
+
+test('CONTROL target waits for settled layout and cancels pending preparation',async()=>{
+ const {document,send}=createHarness();
+ const combo=new FakeElement('input',{'aria-label':'学院名称'});document.children.push(combo);
+ let behavior;
+ combo.scrollIntoView=options=>{behavior=options.behavior;setTimeout(()=>{combo.rect={x:50,y:300,width:180,height:32};},10);};
+ const id=send({type:'SCAN'}).fields[0].id;
+ const target=await send({type:'CONTROL_TARGET',fieldId:id});
+ assert.equal(behavior,'instant');
+ assert.equal(target.rect.y,300);
+ const pending=send({type:'CONTROL_TARGET',fieldId:id});
+ send({type:'CANCEL'});
+ assert.equal((await pending).reason,'cancelled');
+});
+
+test('Ant full date picker navigates across years and months before choosing the exact day',async()=>{
+ const {document,send}=createHarness();
+ let year=2026,month=10;
+ const panel=new FakeContainer('div',{id:'navigated-calendar',className:'ant-calendar-picker-container'});
+ const input=new FakeElement('input',{role:'combobox',readOnly:true,'aria-controls':panel.id,'aria-label':'起止时间（开始）'});
+ const yearLabel=new FakeElement('a'),monthLabel=new FakeElement('a');
+ const controls=new Map();
+ for(const [name,change] of [
+  ['prev-year',()=>year--],['next-year',()=>year++],
+  ['prev-month',()=>{if(--month===0){month=12;year--;}}],
+  ['next-month',()=>{if(++month===13){month=1;year++;}}],
+ ]){
+  const button=new FakeElement('a');button.onclick=change;controls.set(`.ant-calendar-${name}-btn`,button);
+ }
+ const unit=new FakeContainer('td',{title:'2024年9月1日'});
+ const cell=new FakeElement('div',{className:'ant-calendar-date',textContent:'1',parent:unit});
+ unit.children=[cell];unit.querySelector=()=>cell;
+ cell.matches=selector=>selector.includes('ant-calendar-date');
+ cell.closest=selector=>selector.includes('td[title]')?unit:null;
+ cell.onclick=()=>{input.value='2024-09-01';};
+ panel.matches=selector=>selector.includes('ant-calendar-picker-container');
+ panel.querySelector=selector=>{
+  yearLabel.textContent=`${year}年`;monthLabel.textContent=`${month}月`;
+  if(selector==='.ant-calendar-year-select')return yearLabel;
+  if(selector==='.ant-calendar-month-select')return monthLabel;
+  return controls.get(selector)||null;
+ };
+ panel.querySelectorAll=selector=>selector.includes('ant-calendar-date')&&year===2024&&month===9?[cell]:[];
+ const originalQuery=document.querySelectorAll.bind(document);
+ document.querySelectorAll=selector=>selector==='.ud__picker-panel-header-btn'?[]:originalQuery(selector);
+ document.byId.set(panel.id,panel);document.children.push(input,panel);
+ const field=send({type:'SCAN'}).fields[0];
+ const result=await send({type:'APPLY',items:[{fieldId:field.id,value:'2024-09-01'}]});
+ assert.equal(result.results[0].status,'applied',JSON.stringify(result));
+ assert.equal(input.value,'2024-09-01');
+ assert.equal(controls.get('.ant-calendar-prev-year-btn').events.filter(e=>e==='click').length,2);
+ assert.equal(controls.get('.ant-calendar-prev-month-btn').events.filter(e=>e==='click').length,1);
+ assert.equal(cell.events.filter(e=>e==='click').length,1);
 });
 
 test('browser-control fallback sends only field identity and trusted source path',async()=>{

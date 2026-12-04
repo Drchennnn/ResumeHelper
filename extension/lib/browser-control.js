@@ -6,6 +6,11 @@ const MAX_SCROLL_DELTA = 600;
 const TEXT_TYPES = new Set(['text', 'search', 'email', 'tel', 'url', 'number', 'textarea', 'contenteditable']);
 const PICKER_TYPES = new Set(['select', 'select-one', 'select-multiple', 'combobox', 'date', 'month', 'date-picker', 'date-range']);
 const BLOCKED_LABEL = /(?:提交|保存|确认投递|申请职位|删除|注销|同意|协议|条款|隐私|授权|上传|附件|文件|密码|验证码|支付|银行卡)/i;
+const SAFE_GUARD_REASONS = new Set([
+  'ambiguous_field', 'detached_field', 'invalid_candidate', 'outside_control_bounds',
+  'relocation_ambiguous', 'relocation_not_found', 'unavailable_field', 'unknown_field',
+  'unsafe_control'
+]);
 const activeControls = new Map();
 
 const result = (status, reason = '', extra = {}) => ({ok: status === 'applied', status, ...(reason ? {reason} : {}), ...extra});
@@ -77,7 +82,7 @@ function validateTarget(target, fieldId, overwrite) {
   if (!target || String(target.fieldId) !== String(fieldId)) throw Object.assign(new Error('页面返回了不一致的字段目标'), {code: 'target_mismatch'});
   if ((target.nonempty ?? target.nonEmpty) && !overwrite) throw Object.assign(new Error('字段已有内容，未覆盖'), {code: 'non_empty'});
   if (target.blocked || BLOCKED_LABEL.test(`${target.label || ''} ${target.section || ''}`)) {
-    const reason = ['non_empty', 'unknown_field', 'detached_field', 'ambiguous_field', 'unavailable_field'].includes(target.reason)
+    const reason = ['non_empty', 'unknown_field', 'detached_field', 'ambiguous_field', 'unavailable_field', 'target_unstable', 'cancelled'].includes(target.reason)
       ? target.reason : 'unsafe_target';
     throw Object.assign(new Error(target.reason || '该区域不允许自动操作'), {code: reason});
   }
@@ -93,7 +98,10 @@ function validateTarget(target, fieldId, overwrite) {
 
 async function guardPoint(chromeApi, tabId, fieldId, point, signal, candidateId) {
   const response = await sendTabMessage(chromeApi, tabId, {type: 'CONTROL_GUARD', fieldId, x: point.x, y: point.y, ...(candidateId ? {candidateId} : {})}, signal);
-  if (!response.allowed) throw Object.assign(new Error(response.reason || '页面安全检查拒绝了该点击'), {code: 'unsafe_action'});
+  if (!response.allowed) {
+    const code = SAFE_GUARD_REASONS.has(response.reason) ? response.reason : 'unsafe_action';
+    throw Object.assign(new Error(code === 'unsafe_action' ? '页面安全检查拒绝了该点击' : response.reason), {code});
+  }
 }
 
 async function command(chromeApi, debuggee, method, params, signal) {
@@ -112,6 +120,16 @@ async function clickPoint(chromeApi, debuggee, tabId, fieldId, point, signal, ca
 async function verify(chromeApi, tabId, fieldId, value, signal) {
   const response = await sendTabMessage(chromeApi, tabId, {type: 'CONTROL_VERIFY', fieldId, value}, signal);
   return {verified: !!(response.verified ?? response.matched), actual: response.actual, reason: response.reason};
+}
+
+async function verifyEventually(chromeApi, tabId, fieldId, value, deps, signal, attempts = 4) {
+  let checked = {verified: false, reason: 'value_mismatch'};
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    checked = await verify(chromeApi, tabId, fieldId, value, signal);
+    if (checked.verified) return checked;
+    if (attempt + 1 < attempts) await waitForUi(deps, signal);
+  }
+  return checked;
 }
 
 async function fillText(chromeApi, debuggee, tabId, target, value, signal) {
@@ -162,18 +180,22 @@ async function waitForUi(deps, signal) {
 
 async function tryDomOptions(chromeApi, debuggee, tabId, target, value, history, deps, signal) {
   await clickPoint(chromeApi, debuggee, tabId, target.fieldId, center(target.rect), signal);
+  let lastChecked = null;
   for (let step = 0; step < MAX_VISUAL_STEPS; step++) {
     await waitForUi(deps, signal);
     const state = await sendTabMessage(chromeApi, tabId, {type: 'CONTROL_OPTIONS', fieldId: target.fieldId}, signal);
     const option = chooseOption(optionsFrom(state), value, history);
-    if (!option) return {verified: false, state};
-    await clickPoint(chromeApi, debuggee, tabId, target.fieldId, center(option.rect), signal, option.id);
-    history.push({action: 'click', candidateId: option.id, label: option.label});
+    if (!option) return lastChecked || {verified: false, reason: 'option_not_found'};
+    const refreshedState = await sendTabMessage(chromeApi, tabId, {type: 'CONTROL_OPTIONS', fieldId: target.fieldId}, signal);
+    const refreshed = optionsFrom(refreshedState).find(candidate => candidate.id === option.id);
+    if (!refreshed) return {verified: false, reason: 'option_not_found'};
+    await clickPoint(chromeApi, debuggee, tabId, target.fieldId, center(refreshed.rect), signal, refreshed.id);
+    history.push({action: 'click', candidateId: refreshed.id, label: refreshed.label});
     await waitForUi(deps, signal);
-    const checked = await verify(chromeApi, tabId, target.fieldId, value, signal);
-    if (checked.verified) return checked;
+    lastChecked = await verifyEventually(chromeApi, tabId, target.fieldId, value, deps, signal);
+    if (lastChecked.verified) return lastChecked;
   }
-  return {verified: false};
+  return lastChecked || {verified: false, reason: 'value_mismatch'};
 }
 
 function pngSize(base64) {
@@ -188,7 +210,7 @@ function pngSize(base64) {
 function visualPoint(plan, candidates, viewport) {
   if (plan.candidateId) {
     const candidate = candidates.find(item => item.id === String(plan.candidateId));
-    if (!candidate) throw Object.assign(new Error('视觉模型引用了不存在的候选项'), {code: 'unsafe_action'});
+    if (!candidate) throw Object.assign(new Error('视觉模型引用的候选项已失效'), {code: 'option_not_found'});
     return {...center(candidate.rect), candidateId: candidate.id};
   }
   if (!finite(plan.x) || !finite(plan.y)) throw Object.assign(new Error('视觉模型没有返回有效点击坐标'), {code: 'unsafe_action'});
@@ -230,7 +252,12 @@ async function tryVision(chromeApi, debuggee, tabId, target, value, history, set
       await command(chromeApi, debuggee, 'Input.dispatchMouseEvent', {type: 'mouseWheel', x: point.x, y: point.y, deltaX: 0, deltaY}, signal);
       history.push({action: 'scroll', deltaY});
     } else if (plan.action === 'click') {
-      const point = visualPoint(plan, candidates, viewport);
+      let currentCandidates = candidates;
+      if (plan.candidateId) {
+        const refreshedState = await sendTabMessage(chromeApi, tabId, {type: 'CONTROL_OPTIONS', fieldId: target.fieldId}, signal);
+        currentCandidates = optionsFrom(refreshedState);
+      }
+      const point = visualPoint(plan, currentCandidates, viewport);
       await clickPoint(chromeApi, debuggee, tabId, target.fieldId, point, signal, point.candidateId);
       history.push({action: 'click', candidateId: point.candidateId || '', x: point.x, y: point.y});
     } else {
@@ -272,6 +299,9 @@ export async function fillWithBrowserControl({tabId, fieldId, value, overwrite =
       if (/already attached|another debugger|debugger.*attached/i.test(error?.message || '')) return result('failed', 'debugger_busy');
       return result('failed', 'debugger_unavailable', {error: error?.message || String(error)});
     }
+    const refreshed = await sendTabMessage(chromeApi, tabId, {type: 'CONTROL_TARGET', fieldId, overwrite}, controlSignal, true);
+    try { target = validateTarget(refreshed.target || refreshed, fieldId, overwrite); }
+    catch (error) { return result(error.code === 'non_empty' ? 'skipped' : 'failed', error.code || 'unsafe_target'); }
     let checked;
     if (TEXT_TYPES.has(target.type)) checked = await fillText(chromeApi, debuggee, tabId, target, value, controlSignal);
     else {

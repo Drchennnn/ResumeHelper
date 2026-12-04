@@ -72,7 +72,7 @@ npm run fixtures:documents  # 重新生成虚构 PDF/图片测试样例
 npm run package            # 生成 dist/resume-helper-版本号.zip
 ```
 
-浏览器交互验收页为 `/fixtures/interaction.html`，使用生产扫描、映射、条目补齐和填写引擎，覆盖多选、只读下拉、年月导航、三级地区和重复经历。浏览器文档冒烟页为 `/fixtures/document-test.html`，覆盖文字 PDF、扫描 PDF、混合 PDF 与图片预处理。另有 `/fixtures/hybrid.html` 模拟只接受可信事件的文本框与需要视觉辨认的候选。真实模型的识别质量、特殊招聘站自定义控件仍需单独验证。验证范围和浏览器上传限制见 [验证记录](docs/verification.md)及 [0.7.1 验证记录](docs/verification-0.7.1.md)。新增虚构验收页为 `/fixtures/dynamic-workflow.html`、`/fixtures/platform-layouts.html` 和 `/fixtures/frames-richtext.html`。
+浏览器交互验收页为 `/fixtures/interaction.html`，使用生产扫描、映射、条目补齐和填写引擎，覆盖多选、只读下拉、年月导航、三级地区和重复经历。浏览器文档冒烟页为 `/fixtures/document-test.html`，覆盖文字 PDF、扫描 PDF、混合 PDF 与图片预处理。另有 `/fixtures/hybrid.html` 模拟只接受可信事件的文本框与需要视觉辨认的候选。真实模型的识别质量、特殊招聘站自定义控件仍需单独验证。验证范围和浏览器上传限制见 [验证记录](docs/verification.md)、[0.7.1 验证记录](docs/verification-0.7.1.md)及 [0.7.2 实站扫描与布局回归](docs/verification-0.7.2.md)。虚构验收页包括 `/fixtures/dynamic-workflow.html`、`/fixtures/platform-layouts.html`、`/fixtures/frames-richtext.html` 和 `/fixtures/recruitment-layouts.html`。
 
 ## 限制与实现来源
 

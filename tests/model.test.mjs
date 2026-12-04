@@ -163,6 +163,24 @@ test('project facts never cross into campus fields and campus fields require rea
  const noCampus=normalizeResume({projects:[{name:'多智能体简历助手',description:'实现表单智能填写'}]});
  assert.equal(localPlan([campusField],noCampus).length,0);
 });
+test('JD campus labels map locally to campus facts and reject old technical project records',()=>{
+ const r=normalizeResume({
+  cadre_experiences:[{organization:'示例宣传部',position:'部员',work_content:'活动报道与宣传'}],
+  projects:[{name:'示例技术项目',role:'研发',description:'实现检索系统'}]
+ });
+ const fields=[['activity','活动名称'],['role','担任职务'],['description','经历描述']].map(([id,label])=>({id,label,section:'校园经历',groupIndex:0,recordLabel:'示例宣传部'}));
+ assert.deepEqual(localPlan(fields,r).map(i=>[i.fieldId,i.sourcePath,i.value]),[
+  ['activity','cadre_experiences.0.organization','示例宣传部'],
+  ['role','cadre_experiences.0.position','部员'],
+  ['description','cadre_experiences.0.work_content','活动报道与宣传']
+ ]);
+ const old=fields.map(f=>({...f,recordLabel:'示例技术项目'}));
+ assert.equal(localPlan(old,r).length,0);
+ assert.equal(resolvePlan({mappings:[{fieldId:'description',sourcePath:'projects.0.description'}]},fields,r).length,0);
+ const blank=fields.map(({recordLabel,...f})=>f);
+ assert.equal(localPlan(blank,r).length,3);
+});
+
 test('an explicit month range safely restores missing endpoints without inventing campus dates',()=>{
  const r=normalizeResume({
   projects:[{name:'项目甲',date_range:'2026-09 - 至今'},{name:'项目乙',date_range:'2025-10 至 2026-06'}],
@@ -315,4 +333,18 @@ test('iframe record indexes cannot collapse distinct documents or guess cross-do
  const fields=[{id:'top',label:'专业名称',section:'教育背景',groupIndex:0,frameId:0,documentId:'top-doc',recordLabel:'乙校'},{id:'child',label:'专业名称',section:'教育背景',groupIndex:0,frameId:9,documentId:'child-doc',recordLabel:'甲校'}];
  const items=localPlan(fields,r);assert.equal(items.find(i=>i.fieldId==='top')?.value,'计算机');assert.equal(items.find(i=>i.fieldId==='child')?.value,'人工智能');
  assert.equal(localPlan(fields.map(({recordLabel,...field})=>field),r).length,0);
+});
+
+test('split date mappings project only the requested year or month and preserve missing precision',()=>{
+ const r=normalizeResume({education:[{school:'虚构甲大学',start_date:'2025-09',end_date:'2027'}]});
+ const fields=['start_date','end_date'].flatMap(key=>['year','month'].map(part=>({id:`${key}-${part}`,label:`日期${part}`,section:'教育背景',groupIndex:0,fieldKey:key,datePart:part,type:'combobox'})));
+ const items=localPlan(fields,r);
+ assert.deepEqual(items.map(i=>[i.fieldId,i.value]),[['start_date-year','2025'],['start_date-month','9'],['end_date-year','2027']]);
+ const invalid=normalizeResume({education:[{school:'虚构甲大学',start_date:'2025-19',end_date:'至今'}]});
+ assert.equal(localPlan(fields,invalid).length,0);
+ const composite={mappings:[{fieldId:'start_date-year',sourcePaths:['education.0.start_date','education.0.end_date'],separator:' / '}]};
+ assert.equal(resolvePlan(composite,fields,r).length,0);
+ const withOptions={...fields[1],options:[{value:'9',label:'9'},{value:'10',label:'10'}]};
+ assert.equal(localPlan([withOptions],r)[0]?.value,'9');
+ assert.equal(resolvePlan({mappings:[{fieldId:withOptions.id,sourcePath:'education.0.start_date',optionValue:'10'}]},[withOptions],r).length,0);
 });

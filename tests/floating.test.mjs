@@ -286,12 +286,17 @@ test("AI matching is an explicit action and surfaces background failures", async
   const harness = createHarness(async (payload) => {
     if (payload.type === "PANEL_STATE") return { ok: true, resumes: [{ id: "resume-1", name: "默认简历" }], activeId: "resume-1" };
     if (payload.type === "LOCAL_MATCH") return { ok: true, items: [] };
-    if (payload.type === "MATCH") return failAi ? { ok: false, error: "自定义 API 无法连接" } : { ok: true, items: [] };
+    if (payload.type === "MATCH") return failAi ? { ok: false, error: "自定义 API 无法连接" } : { ok: true, items: [], diagnostics: {localMatchedCount:0,rawMappingCount:3,acceptedSupplementalCount:0,rejectedMappingCount:3,responseStatus:'ok',rejectionReasons:{validation_rejected:2,unknown_field:1,'untrusted-field-or-value':99}} };
     throw new Error(`Unexpected ${payload.type}`);
   });
   await tick();
   await harness.shadow.querySelector(".scan").onclick({ isTrusted: true });
   assert.equal(harness.calls.some((call) => call.type === "MATCH"), false, "扫描不应自动向 AI API 发送资料");
+
+  await harness.shadow.querySelector('.ai').onclick({isTrusted:true});
+  assert.match(harness.shadow.querySelector('.status').textContent,/模型返回 3 项，补充保留 0 项，过滤 3 项/);
+  assert.match(harness.shadow.querySelector('.status').textContent,/字段不存在 1 项；记录、分区或选项校验未通过 2 项/);
+  assert.doesNotMatch(harness.shadow.querySelector('.status').textContent,/untrusted-field-or-value/);
 
   failAi = true;
   await harness.shadow.querySelector(".ai").onclick({ isTrusted: true });

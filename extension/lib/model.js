@@ -166,18 +166,29 @@ export function resolvePlan(raw,fields,resume){
   const metadata=metadataCandidates(field,factList,assignments);
   if(metadata!==null&&sourceFacts.some(item=>!metadata.some(candidate=>candidate.path===item.path)))continue;
   let value=composite?sourceFacts.map(item=>item.value).join(separator):fact.value;
+  if(field.datePart){
+   if(composite||!['year','month'].includes(field.datePart)||!/(?:^|\.)(start_date|end_date|birth_date|date)$/.test(fact.path))continue;
+   value=dateComponentValue(value,field.datePart);
+   if(value===null)continue;
+  }
   if(fact.path==='extras'&&normalizedLabel(field.label)!=='补充说明')continue;
   const options=Array.isArray(field.options)?field.options:[],nativeSelect=['select-one','select-multiple'].includes(field.type);
   if(nativeSelect&&!options.length)continue;
   if(options.length){
    const option=options.find(item=>String(item.value)===String(mapping.optionValue));
-   if(!option||!optionMatchesFact(option,fact))continue;
+   if(!option||!optionMatchesFact(option,field.datePart?{...fact,value}:fact))continue;
    value=option.value;
   }
   seen.add(mapping.fieldId);
   items.push({fieldId:mapping.fieldId,sourcePath:fact.path,...(composite?{sourcePaths,separator}:{}),label:field.label,sourceLabel:composite?sourceFacts.map(item=>item.label).join(separator):fact.label,value,displayValue:field.options?.find(option=>option.value===value)?.label||displayValue(value)});
  }
  return items;
+}
+
+function dateComponentValue(value,part){
+ const match=String(value).trim().match(/^((?:19|20)\d{2})(?:(?:[-/.]|年)(0?[1-9]|1[0-2])(?:(?:[-/.]|月)(0?[1-9]|[12]\d|3[01])日?)?月?)?年?$/);
+ if(!match)return null;
+ return part==='year'?match[1]:match[2]?String(Number(match[2])):null;
 }
 
 const manualAliases={
@@ -193,12 +204,15 @@ const manualAliases={
  'education.end_date':['毕业时间','毕业日期','结束时间','结束日期'],
  'education.date_range':['起止时间','起止日期','学习时间','就读时间'],
  'skills.technical':['技术技能','技能','skills'],
- 'personal.self_introduction':['个人介绍','自我介绍','自我评价','summary'],
+ 'personal.self_introduction':['个人介绍','自我介绍','自我评价','自我描述','summary'],
  'job_intention.target_position':['目标岗位','意向岗位','role'],
  'job_intention.preferred_city':['期望城市','意向城市','期望工作地点','意向工作地点'],
  'personal.personal_workspace_url':['个人网站','个人主页','作品链接','website']
 };
 Object.assign(manualAliases,{
+ 'cadre_experiences.organization':['活动名称','组织名称','社团名称'],
+ 'cadre_experiences.position':['担任职务','校园职务'],
+ 'cadre_experiences.work_content':['经历描述','校园经历描述'],
  'business.first_degree':['第一学历','初始学历'],
  'business.first_degree_school':['第一学历院校','第一学历学校'],
  'business.first_degree_major':['第一学历专业'],
@@ -225,7 +239,7 @@ for(const section of SECTIONS)for(const field of section.fields)schemaAliases[`$
 const aliases={...schemaAliases,...Object.fromEntries(Object.entries(manualAliases).map(([key,values])=>[key,[...(schemaAliases[key]||[]),...values.map(value=>value.toLowerCase())]]))};
 const normalizedLabel=value=>String(value||'').toLowerCase().replace(/[\s*：:（）()]/g,'').replace(/^(请填写|请输入|请选择|请录入|请补充|请注明|填写|输入|选择)/,'');
 const sectionNames={
- personal:['个人信息','基本信息'],job_intention:['求职意向','求职偏好'],education:['教育背景','教育经历'],
+ personal:['个人信息','基本信息','基础信息','自我描述','自我评价','其他关键信息'],job_intention:['求职意向','求职偏好'],education:['教育背景','教育经历'],
  internships:['实习经历','实习经验'],projects:['项目经历','项目经验'],cadre_experiences:['校园经历','学生工作'],
  work_experience:['工作经历','工作经验'],social_practices:['社会实践'],skills:['技能专长','技能'],
  certificate:['证书','证书信息'],language_skills:['外语能力','语言能力'],family_relations:['家庭情况','家庭成员'],
@@ -395,7 +409,11 @@ export function localPlan(fields,resume){
   const fact=candidates[0];let optionValue;
   const options=Array.isArray(field.options)?field.options:[],nativeSelect=['select-one','select-multiple'].includes(field.type);
   if(nativeSelect&&!options.length)continue;
-  if(options.length){const option=options.find(item=>optionMatchesFact(item,fact));if(!option)continue;optionValue=option.value;}
+  if(options.length){
+   const projected=field.datePart?dateComponentValue(fact.value,field.datePart):fact.value;
+   if(projected===null)continue;
+   const option=options.find(item=>optionMatchesFact(item,field.datePart?{...fact,value:projected}:fact));if(!option)continue;optionValue=option.value;
+  }
   mappings.push({fieldId:field.id,sourcePath:fact.path,optionValue});
  }
  return resolvePlan({mappings},fields,resume);
