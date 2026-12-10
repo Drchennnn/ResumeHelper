@@ -35,7 +35,7 @@
 
 已打包 PDF.js，加载扩展不需要 Node、npm、Python、外部 OCR 软件或原产品账号。开发者拉取代码后才需要安装开发依赖。
 
-**从旧目录迁移：** 项目现在位于 `/Users/Link/code/ResumeHelper`。Chrome 的已解压扩展路径仍指向旧目录时，需要改为加载新目录。重新加载前先从旧扩展导出简历 JSON；目录变化可能使扩展 ID 和存储变化，必要时在新版导入 JSON，并重新配置 API。API Key 不随 JSON 导出。
+**从旧目录迁移：** 如果 Chrome 里的扩展仍指向旧目录，先从旧扩展导出简历 JSON，再到 `chrome://extensions/` 选择“加载已解压的扩展程序”，加载新下载或克隆的仓库里的 `extension` 目录。换目录后扩展 ID 可能改变，原有数据可能不会随新扩展一起加载；需要时导入之前导出的 JSON，并重新配置 API。API Key 不随 JSON 导出。
 
 ## PDF／图片导入
 
